@@ -1,617 +1,237 @@
-<div dir="rtl">
-
 <p align="center">
-  <img src="docs/images/readme/banner.png" alt="Reel Studio 4.1 — مونتاج ريلز بطريقتك" width="100%">
-</p>
-
-<h1 align="center">Reel Studio 4.1 🎬</h1>
-
-<p align="center">
-  <a href="https://youtu.be/nm8zi7LHgyU"><img src="docs/images/readme/video.jpg" alt="شاهد على يوتيوب: تثبيت Reel Studio خطوة بخطوة، من التحميل إلى أول فيديو" width="720"></a>
+  <img src="docs/images/readme/banner.png" alt="Younes Studio: vertical video, edited by a team of AI agents on your own PC" width="100%">
 </p>
 
 <p align="center">
-  <a href="#start"><img src="docs/images/readme/start.png" alt="ابدأ التثبيت المجاني في ٣ خطوات" width="480"></a>
+  <b>Record your talk or describe an idea. Get back a captioned, animated 9:16 reel you can still edit by hand.</b>
 </p>
 
 <p align="center">
-  <a href="https://store.pyraai.cloud/product/reel-studio/"><img src="docs/images/readme/book.png" alt="احجز جلستك الاستشارية اليوم" width="460"></a>
-  <a href="https://github.com/mohamedabdou-ai/reel-studio"><img src="docs/images/readme/star.png" alt="ضع نجمة للمشروع على GitHub" width="330"></a>
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#what-it-does">Features</a> ·
+  <a href="#styles">Styles</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#configuration">Configuration</a> ·
+  <a href="#troubleshooting">Troubleshooting</a> ·
+  <a href="README.ar.md">العربية</a>
 </p>
 
 <p align="center">
-  <sub>جلسة خاصة اختيارية ومدفوعة مع صانع الاستوديو عبر الإنترنت: التثبيت، أو حل مشكلة، أو ضبط ريل على ذوقك.</sub>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-F4EFE6?labelColor=121214" alt="License: Apache 2.0"></a>
+  <img src="https://img.shields.io/badge/platform-Windows_64--bit-F4EFE6?labelColor=121214" alt="Platform: Windows 64-bit">
+  <img src="https://img.shields.io/badge/works_with-Claude_Code_·_Codex-FF4D2E?labelColor=121214" alt="Works with Claude Code and Codex">
 </p>
 
-<h3 align="center">تابع صانع الاستوديو</h3>
+Younes Studio is a local video studio that you operate by talking to an AI assistant (Claude Code or Codex). It transcribes your recording, cuts the long pauses, plans and animates scenes that explain what you say, adds Arabic-first captions and sound, and opens a live editor so you can review everything before export.
+
+Editing, transcription and rendering run on your PC. The studio sends no usage statistics and does not upload or publish your videos. Your assistant is a separate service with its own privacy terms.
+
+> Younes Studio is an independent modified version of [Reel Studio](https://github.com/mohamedabdou-ai/reel-studio) by Mohamed Abdou, used under Apache 2.0. See [License and attribution](#license-and-attribution).
 
 <p align="center">
-  <a href="https://www.instagram.com/mohamed.abdou90"><img src="docs/images/readme/follow-instagram.png" alt="تابع صانع الاستوديو على إنستجرام" width="190"></a>
-  <a href="https://www.facebook.com/mohamedabdou.ai.90"><img src="docs/images/readme/follow-facebook.png" alt="تابع صانع الاستوديو على فيسبوك" width="190"></a>
-  <a href="https://www.tiktok.com/@mohamedabdou.ai"><img src="docs/images/readme/follow-tiktok.png" alt="تابع صانع الاستوديو على تيك توك" width="190"></a>
-  <a href="https://www.youtube.com/@mohamedabdou-ai"><img src="docs/images/readme/follow-youtube.png" alt="تابع صانع الاستوديو على يوتيوب" width="190"></a>
+  <img src="docs/media/demo.gif" alt="A motion reel rendered by the studio from the bundled example" width="300"><br>
+  <sub>Rendered by this repository from <a href="instructions/examples/grid-glide-demo.json">a bundled example</a>. The copy in it is illustrative.</sub>
 </p>
 
-<p align="center">
-  <a href="#whats-new">الجديد في 4.1</a> ·
-  <a href="#capabilities">كل ما يقدر عليه الاستوديو</a> ·
-  <a href="#style-copy">انسخ ستايل أي فيديو</a> ·
-  <a href="#styles">الـ١١ ستايل</a> ·
-  <a href="#podcast-clipping">دفعات البودكاست</a> ·
-  <a href="#preferences">ظبّط ذوقك</a> ·
-  <a href="#showcase">شوف أمثلة</a> ·
-  <a href="#update">حدّث نسختك</a> ·
-  <a href="CHANGELOG.md">سجل التحديثات</a>
-</p>
+## Quick start
 
-**سجّل كلامك أو احكِ فكرتك، ويبني لك فريق مونتاج كامل ريلًا بموشن على مقاسها.** مونتاج رأسي 9:16، وكابشن عربي، وموشن يشرح كل فكرة، ومحرر حي تراجع فيه كل شيء قبل التصدير.
+You need **Windows 64-bit**, [Claude Code](https://claude.com/claude-code) or Codex with permission to read files and run commands, an internet connection for setup, and several gigabytes of free disk space.
 
-**أعجبك أسلوب فيديو؟ سمِّه فقط:** يتعلّم المساعد إيقاعه وحركته وكابشنه وشكله، ويطبّقها على فيديوك أنت.
-
-كود Reel Studio مجاني بترخيص Apache 2.0، ويعمل على Windows 64-bit مع Claude Code أو Codex. استخدام المساعد وتراخيص الأدوات الخارجية منفصلان؛ التفاصيل في [تراخيص الأدوات](NOTICE.md).
-
-<a id="whats-new"></a>
-
-## الجديد في 4.1: الاستوديو يرى الريل المرجعي ويسمعه
-
-في 4.0 أصبح الفريق يرسم كلامك. وفي 4.1 أصبح يفكّك أي ريل يعجبك صورةً وصوتًا: قطعاته ونصه وموسيقاه ومؤثراته، ثم يحوّل ما تعلّمه إلى وصفة جاهزة لفيديوك أنت.
-
-| الجديد | فائدته في عملك |
-| --- | --- |
-| **تفكيك الصورة** | يجد كل قطعة ونوعها، ويميّز اللقطة الجديدة من تبديل جزء من الصورة داخل اللقطة نفسها، ويقرأ النص الظاهر على الشاشة بحروفه وتوقيته. |
-| **تفكيك الصوت** | يميّز الكلام من الموسيقى، ويحكم على وجود موسيقى خلفية ويقيس إيقاعها، ويلتقط المؤثرات الصوتية. |
-| **وصفة من الاستوديو** | يكتب لك أقرب ستايل من ستايلات الاستوديو، وعائلات المشاهد، وشكل الكابشن، والصوت المناسب، فتبدأ مونتاجك من نقطة قريبة من المرجع. |
-| **بصمة ستايل جاهزة للمراجعة** | يملأ بصمة الستايل تلقائيًا ومع كل بند دليله، وتبقى مسودة تراجعها وتعدّلها، ولا يمسّ تعديلاتك اليدوية. |
-| **عضو جديد في الفريق** | مفكّك الريلز المرجعية يعمل مع بقية الفريق: يفكّك المرجع ويسلّم الوصفة لمدير المونتاج. |
-| **تقرير واضح بالعربية** | ما تأكد منه الاستوديو في جهة، وما يحتاج عينك أو أذنك في قائمة مراجعة قصيرة. [التفاصيل والدقة المقاسة](#style-copy) |
-| **أذن إضافية اختيارية** | إن أردت، يرسل الريل الذي سمّيته وحده إلى Google Gemini ليصف ما يسمعه، بمفتاحك وبموافقتك في كل مرة. |
-
-جرّب أن تقول: **«فكّك الريل Reference/reference-a.mp4 صورةً وصوتًا واكتب لي وصفته، ثم طبّقها على الفيديو Raw/my-video.mp4»**.
-
-للتحديث قل **«حدّث الاستوديو»**، ثم افتح جلسة جديدة. ملفك الشخصي ومشاريعك محفوظة. وأول مرة تطلب فيها تفكيك ريل، يستأذنك الاستوديو في تثبيت أداة التفكيك على جهازك مرة واحدة. [سجل التغييرات](CHANGELOG.md).
-
-### وفي 4.0: الفريق أصبح يرسم كلامك، ولكل ستايل مخرج بطريقته
-
-| الجديد | فائدته في عملك |
-| --- | --- |
-| **الفريق يرسم كلامك** | عدّاد وأرقام تدور وأعمدة وحلقة تمتلئ، ومحادثات وإشعارات، وصفحة ويب أو لوحة أرقام تُبنى من نصوصك، وكل ستايل يرسمها بطريقته. بالأرقام والرسائل التي تقدمها أنت فقط. |
-| **ستة ستايلات بتصميم جديد كليًا** | «خطوات منظمة» و«ورق متحرك» و«أدلة وأرقام» و«كولاج» و«زجاج مضيء» و«مجلة» بشكل جديد: عناوين كبيرة تملأ المشهد، ولكل ستايل انتقال خاص به، مثل شريط حبر يكشف الفكرة، وصفحة مجلة تُقلب، وعدسة تقترب من الرقم. ويبقى الكابشن واضحًا فوق أي خلفية. [شوف الستايلات](#styles) |
-| **قائمة ستايلات أوضح** | دُمجت خمسة ستايلات في أقرب ستايل لها، فصارت القائمة أحد عشر ستايلًا لكل منها شخصية واضحة. وإذا كان ملفك أو أحد مشاريعك يستخدم ستايلًا منها، ينتقل تلقائيًا. |
-| **حركات للعناوين العربية** | إحدى عشرة حركة تحرّك العنوان العربي دون أن ينفصل حرف عن حرف: نقاط تسقط في أماكنها، وقلم يكتب الكلمة، وكشيدة تتمدد، وختم يحجب الكلمة، وكلمة تذوب إلى أخرى، وفيديو داخل الحروف، وغيرها. |
-| **كشيدة حية** | تتمدد الكلمة المهمة على وصلات حروفها لحظة نطقها ثم تعود، في الكلمات المتحركة وفي الكابشن، وتتحرك الكلمات المجاورة لتفسح لها المكان دون أن ينكسر السطر. |
-| **فحص العربية قبل التسليم** | يتوقف التسليم إذا كان في النص حرف لا يدعمه الخط، أو كلمة تفرّقت حروفها، أو رموز تكسر اتصالها، وينبّهك إلى خلط الاتجاهات والتشكيل المكرر لتقرر بنفسك. |
-| **ستايل «وثائقي»** | خريطة ورقية بمسار أحمر بين الأماكن التي تحددها، وتقريب على بلد، وبطاقات صور ممزقة الحواف من صورك، وحبيبات أرشيفية. الخريطة تعرض فلسطين دولة. |
-| **ستايل «حوالين المتكلم»** | كلمة كبيرة خلفك، وكلمات حول رأسك، وعلامات مرسومة باليد على الكلمة المهمة. يفصل الاستوديو جسمك عن الخلفية على جهازك. |
-| **انتقالات وحركات كاميرا** | أربعة عشر انتقالًا جديدًا، منها صفحة تُقلب في اتجاه الكتاب العربي ونقطة حبر تنتشر ستارةً ومربعات صغيرة تغطي الشاشة ثم تتفكك، وتقريب سريع أو دوران أو اقتراب أو اهتزاز يد للمشهد كله أو لجزء الرسوم في المشهد المقسوم. |
-| **مظهر للفيديو كله** | «ريسو» بطباعة حبرين، و«بلوبرنت» بورق أزرق وخطوط بيضاء، و«حبيبات فيلم»، و«ورق» كأن الفيديو مطبوع على ورقة، ويبقى الكابشن واضحًا فوقها كلها. ولمشاهد العناوين ثلاث خلفيات: زخرفة هندسية، وأشعة شمس تدور، وورقة. |
-| **خمسة أشكال للكابشن** | مربع ينتقل إلى الكلمة المنطوقة، وكاريوكي، وحدّ عريض، وظل ناعم، وبطاقة ورقية. |
-| **ملصقات وخطوط وأصوات** | تسعة وخمسون ملصقًا متحركًا وثابتًا، وسبعة خطوط عربية جديدة منها Lalezar وAref Ruqaa وAmiri، وثمانية وعشرون صوتًا قصيرًا مسجّلًا بترخيص CC0. |
-
-جرّب أن تقول: **«عدّل الفيديو Raw/my-video.mp4 بستايل ورق متحرك، وحرّك العنوان بحركة القلم الذي يكتب الكلمة، واجعل الكلمة المهمة في الكابشن تتمدد بالكشيدة»**.
-
-<a id="capabilities"></a>
-
-## كل ما يقدر عليه الاستوديو
-
-من الفكرة إلى الريل الجاهز في مكان واحد. اضغط على أي بطاقة لتصل إلى تفاصيلها.
-
-<table>
-  <tr>
-    <td width="50%"><a href="#style-copy"><img src="docs/images/readme/card-style-copy.png" alt="انسخ ستايل أي فيديو: يتعلّم الاستوديو أسلوبه ويطبّقه على فيديوك" width="100%"></a></td>
-    <td width="50%"><a href="#styles"><img src="docs/images/readme/card-styles.png" alt="أحد عشر ستايلًا بأشكال مختلفة" width="100%"></a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="#captions"><img src="docs/images/readme/card-captions.png" alt="كابشن عربي بخطوط وأشكال وأرقام تختارها" width="100%"></a></td>
-    <td width="50%"><a href="#cuts"><img src="docs/images/readme/card-cuts.png" alt="قص السكتات تلقائيًا بإيقاع أسرع دون حذف كلمة من كلامك" width="100%"></a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="#podcast-clipping"><img src="docs/images/readme/card-podcast.png" alt="من حلقة بودكاست واحدة إلى مجموعة ريلز" width="100%"></a></td>
-    <td width="50%"><a href="#graphics"><img src="docs/images/readme/card-graphics.png" alt="موشن جرافيك من فكرة مكتوبة بلا تسجيل" width="100%"></a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="#delivery-quality"><img src="docs/images/readme/card-live-editor.png" alt="محرر حي تراجع فيه العمل وتعدّله بنفسك" width="100%"></a></td>
-    <td width="50%"><a href="#publish"><img src="docs/images/readme/card-publish.png" alt="وصف جاهز للنشر على إنستجرام وتيك توك ويوتيوب شورتس" width="100%"></a></td>
-  </tr>
-</table>
-
-<a id="style-copy"></a>
-
-### انسخ ستايل أي فيديو
-
-أعجبك ريل عند صانع آخر؟ سمِّ الفيديو للمساعد، ملفًا أو رابطًا. يفحص الاستوديو لقطاته إطارًا بإطار، ويقيس إيقاع القطعات، ويقرأ كيف يظهر الكابشن وكيف تتحرك العناصر وكيف يبدو الشكل العام، ثم يحفظ ما تعلّمه في مشروعك كـ«بصمة ستايل» تراجعها وتعدّلها. بعدها يطبّق المساعد الأسلوب نفسه على كلامك أنت، ويعرض عليك مقطعًا قصيرًا فيه أصعب مشهد لتراجعه قبل أن يكمل بقية الفيديو.
-
-يتعلّم من الأسلوب لا من اللقطات؛ فيبقى فيديوك فيديوك، ويبقى الفيديو المرجعي كما هو.
-
-```text
-تعلّم أسلوب الفيديو Reference/reference-a.mp4: إيقاعه وحركته والكابشن والشكل.
-ثم طبّقه على الفيديو Raw/my-video.mp4، وأرني مقطعًا قصيرًا لأراجعه قبل أن تكمل.
-```
-
-[دليل نسخ الستايل للمساعد](instructions/STYLE-LEARNING.md).
-
-**ماذا يفكّك الاستوديو من الريل المرجعي؟** القطعات ونوعها، والنص الظاهر على الشاشة وتوقيته، والمؤثرات الصوتية، والموسيقى الخلفية وإيقاعها. ثم يكتب لك تقريرًا واضحًا وبصمة ستايل مسودة تعدّلها كما تحب. ولا يقدّم لك تخمينًا على أنه حقيقة: ما يحتاج عينك أو أذنك يضعه في قائمة مراجعة قصيرة، فتعرف بالضبط ما تعتمد عليه وما تراجعه. أداة التفكيك إضافة اختيارية تُثبَّت عند طلبك وبموافقتك، وتعمل كلها على جهازك. وتراخيص مكوّناتها في [تراخيص الأدوات](NOTICE.md).
-
-**دقة مُقاسة، لا وعود.** جرّبناه على مقاطع جديدة لم يُضبط عليها من قبل:
-
-- يلتقط القطعات بدقة تقارب **98%**.
-- يحكم على وجود الموسيقى الخلفية حكمًا صحيحًا في **كل** المقاطع المختبرة.
-- النص الذي يلتقطه من الشاشة تأتي حروفه وتوقيته شبه مطابقة للأصل.
-
-وتبقى البصمة مسودة بين يديك: تراجع الصوت والإيقاع بأذنك، وتعدّل ما تريد قبل أن يطبّقها المساعد على فيديوك.
-
-**أذن إضافية (اختيارية):** إن أردت، يرسل الاستوديو الريل الذي سمّيته وحده إلى Google Gemini ليصف ما يسمعه، فيظهر وصفه في التقرير بعلامة واضحة. يعمل بمفتاحك أنت وبموافقتك في كل مرة، وتكلفته بضعة سنتات أمريكية للدقيقة. وعلى المفتاح المجاني قد تستخدم Google المحتوى.
-
-### المهارات بالتفصيل
-
-| المهارة | ماذا تقدّم لك |
-| --- | --- |
-| <a id="team"></a>**فريق مونتاج كامل** | مدير يوزّع العمل على مساعدين متخصصين: يحلل التسجيل ويقترح القص، ويخطط المشاهد، ويجهّز الأصول، ويصمم الصوت، ويبني المونتاج، ويفحص الجودة، ويجهّز التسليم. يراجع المدير كل نتيجة قبل أن تدخل فيديوك، ويبقى وحده من يكتب في مشروعك. [دليل المدير والفريق](instructions/PRODUCTION-MANAGER.md) |
-| <a id="captions"></a>**كابشن عربي بذوقك** | تفريغ صوتي يعمل على جهازك وتراجعه كلمة بكلمة، ثم كابشن بتجميع كلمات تختاره (كلمات قصيرة أو جمل أو كلمة في المرة)، وبثلاثة أشكال: كبسولة واضحة أو كلام بلا خلفية أو شريط غامق، ومعها خمسة أشكال أخرى مثل مربع ينتقل إلى الكلمة المنطوقة والكاريوكي. خمسة عشر خيارًا للخط، وأرقام لاتينية أو عربية، وإبراز الكلمات المهمة بلون أو وزن أو نبضة أو كشيدة تتمدد. وإن كان على فيديوك ترجمة مدمجة، يخفي الاستوديو طبقة الكابشن الإضافية ويحتفظ بالكلمات والتوقيت. |
-| <a id="cuts"></a>**قص ذكي** | يقص السكتات الطويلة دون حذف كلمة، ويقترح قص التكرار والحشو لتوافق عليه قبل التنفيذ، ولا يقص ختامك المسجّل أبدًا. وفي تسجيلات الشاشة يموّه البيانات الخاصة بعد أن تؤكد أنت المناطق. |
-| **تجهيز التسجيل** | يحوّل لقطات iPhone بصيغة HDR والتسجيلات متغيرة المعدل إلى ملف ثابت مناسب للمونتاج، ويبقى تسجيلك الأصلي كما هو. |
-| **تسجيل الشاشة** | نقرات تظهر عند موضع المؤشر الحقيقي، وتوضيحات مثبتة على أجزاء الشاشة، وتركيز على لقطة شاشة منفصلة داخل فيديو المتحدث. |
-| <a id="motion"></a>**مكتبة حركة تختارها الفكرة** | رسائل متفرقة تجتمع في لوحة واحدة، وطلب واحد يعطي عدة نتائج، ومسار آلي من المحفّز إلى النتيجة، وشرط يحدد المسار، وكروت تتصفّى أمام عينيك، وعدسة تكبّر الرقم المهم، وطبقات نظام تنفتح طبقة طبقة. ومعها مشاهد المقارنة والتذاكر والتعليقات والفصول والاقتباسات والخرائط، وانتقالات وحركات كاميرا. يختار المساعد لكل جزء ما يناسب معناه. [دليل المكتبة](instructions/LIBRARY.md) |
-| <a id="sound"></a>**صوت ومؤثرات** | مؤثرات صوتية تُولَّد على جهازك، ولكل ستايل لوحته الصوتية التي توضع على التغييرات الحقيقية في المشهد: بطاقة تظهر، نقرة، عدّاد يدور، ختام. تسمعها في المعاينة وتنقل أو تحذف أي مؤثر وتضبط مستواه من المحرر. ويمكنك تنظيف صوتك داخل المزج النهائي، وضبط الصوت والموسيقى والمؤثرات كلًّا على حدة في نسخة جديدة تحفظ الصورة. [دليل الصوت](instructions/SOUND.md) |
-| <a id="graphics"></a>**موشن بلا تسجيل** | اكتب فكرتك ونصها، فيبني الاستوديو فيديو موشن كاملًا بلا تسجيل ولا تعليق صوتي مختلق: شرح مفهوم، أو خريطة، أو عناوين متحركة. وتراجع النص والتوقيت في المحرر قبل التصدير. [دليل الموشن بلا تسجيل](instructions/GRAPHICS.md) |
-| **مشهد مصنوع لفكرتك** | حين لا يكفي المشهد الجاهز، يكتب المساعد مشهدًا خاصًا بفكرتك داخل مشروعك، بحقول تعدّلها من المحرر نفسه: النص والتوقيت والألوان والصور. [دليل المشاهد الخاصة](instructions/PROJECT-SCENES.md) |
-| **أصول تخدم الشرح** | لقطة شاشة حقيقية تثبت الفكرة، أو رسم يوضحها، أو صورة أو مقطع أو موسيقى يجهزها المساعد بالأدوات المتصلة عندك. ولكل ملف سجل بمصدره وترخيصه. [دليل الأصول](instructions/ASSET-PRODUCTION.md) |
-| **أداء المتحدث** | يقترح المساعد إبراز كلمة مهمة بحركة خفيفة حسب ارتفاع صوتك فيها ووجود أرقام وأسماء أدوات، وتراجع الاقتراحات قبل تطبيقها. ونافذة صغيرة لك أثناء مشاهد الشرح الكبيرة في الستايلات التي تدعمها، وخيار إضافي لضبط توقيت الكلمات بعد مراجعة النص. [دليل الأداء](instructions/PERFORMANCE.md) |
-| **فحوصات قبل التسليم** | مناطق Instagram Reels الآمنة، وبُعد الرسومات عن وجهك، ومستوى الصوت، وشروط الترميز. وما يفشل في أي فحص يقف عنده التسليم حتى يُصلَح. [التقنيات والفحوصات](instructions/TECHNIQUES.md) |
-| **تصدير لا يضيع جهدك** | الفيديو الطويل يُصدَّر على أجزاء محفوظة، فإذا توقف يكمل من حيث وصل. وتستطيع تغيير الصوت وحده بنسخة جديدة تحفظ الصورة، أو إعادة رندر الجزء المتغيّر فقط من الصورة. [دليل الاستكمال والتعديلات](instructions/PRODUCTION.md) |
-| **هويتك ونهايتك** | اسمك وحسابك ومنصاتك وألوان علامتك تُحفظ مرة واحدة وتُطبَّق على كل فيديو. وتختار نهاية الفيديو: كلمة للتعليق، أو بطاقة متابعة، أو ختامك المسجّل، أو لا شيء. ويمكنك تغيير أي اختيار لفيديو واحد دون المساس بما حفظته. |
-
-<a id="start"></a>
-
-## ابدأ في ٣ خطوات
-
-تحتاج **Windows 64-bit**، وClaude Code أو Codex يقدر يقرأ ملفاتك ويشغّل الأدوات. تحتاج إنترنت للتجهيز والتحديث واستخدام المساعد، ومساحة للأدوات وفيديوهاتك.
-
-1. افتح فولدر فاضي ومستقل للاستوديو في المساعد.
-2. انسخ الجملة دي وابعتها له:
+1. Open an **empty folder** in your assistant. Use a short path with no `package.json` in any parent folder, such as `D:\YounesStudio`.
+2. Send this message:
 
    ```text
-   نزّل Reel Studio في الفولدر ده من https://github.com/mohamedabdou-ai/reel-studio واتبع AGENTS.md اللي فيه عشان تجهّزه
+   Download Younes Studio into this folder from https://github.com/youneselhafili/Reel-Studio and follow its AGENTS.md to set it up.
    ```
 
-3. اختار اسمك وذوقك من الشاشة العربية، واضغط **«احفظ وابدأ»**. المساعد ينزّل الأدوات جوه الفولدر ويتابع التجهيز وفحص النظام معاك.
+3. Choose your name, style, captions and colours on the settings screen, then press **احفظ وابدأ** (Save and start). The assistant downloads the tools into the same folder and checks the system.
 
-<p align="center"><a href="docs/images/readme/shot-onboarding.jpg"><img src="docs/images/readme/shot-onboarding.jpg" alt="شاشة أول تشغيل: اختر اسمك وذوقك ومنصاتك ثم اضغط احفظ وابدأ" width="100%"></a></p>
+The first setup takes about 15 to 30 minutes, mostly for a 1.5 GB transcription model.
 
-<p align="center"><sub>شاشة أول تشغيل. اضغط على الصورة لعرضها بحجمها الأصلي.</sub></p>
+<details>
+<summary><b>Install by hand instead</b></summary>
 
-بعد التجهيز، حط الفيديو في فولدر `Raw`، وافتح جلسة جديدة في نفس فولدر الاستوديو، وقول:
+With Git and Node.js 22.20.0 or newer installed:
 
-```text
-عدّل الفيديو Raw/my-video.mp4 لريل إنستجرام وتيك توك.
-اعرض عليّ التفريغ، واسألني قبل حذف أي كلام، وافتح المحرر لأراجع معك.
+```powershell
+git clone https://github.com/youneselhafili/Reel-Studio.git D:\YounesStudio
+cd D:\YounesStudio
+node scripts/studio.mjs setup            # downloads tools in the background
+node scripts/studio.mjs status           # repeat until it reports "done"
+node scripts/studio.mjs settings         # opens a local settings page; creates PROFILE.json
+node scripts/studio.mjs doctor           # renders and checks a test reel
 ```
 
-أول تجهيز بياخد وقت حسب النت والجهاز. لو حاجة وقفت، ابعت للمساعد رسالة الخطأ أو قول **«افحص النظام»**.
+Every download is pinned in [`versions.lock.json`](versions.lock.json) and checked against its SHA-256.
 
-<a id="preferences"></a>
+</details>
 
-## اختار ذوقك مرة… وعدّله وقت ما تحتاج
+### Your first reel
 
-قول **«افتح إعداداتي»**. تقدر تثبّت كل اختيار، أو تسيبه تلقائي لو الاختيار التلقائي متاح.
-
-<p align="center"><a href="docs/images/readme/shot-settings.jpg"><img src="docs/images/readme/shot-settings.jpg" alt="شاشة الإعدادات: خطوة اختيار الستايل، وبقية الخطوات في القائمة الجانبية" width="100%"></a></p>
-
-<p align="center"><sub>شاشة الإعدادات. اضغط لقراءة التفاصيل بالحجم الأصلي.</sub></p>
-
-| الاختيار | اللي تظبطه |
-| --- | --- |
-| **الستايل** | واحد من ١١ ستايل، أو يختاره المساعد حسب محتوى كل فيديو. |
-| **الكلام على الشاشة** | كلمات قصيرة، جُمل، أو كلمة في المرة؛ مع أشكال مختلفة للكابشن. |
-| **الخط** | Cairo، Tajawal، IBM Plex Sans Arabic، Noto Naskh Arabic، Noto Kufi Arabic، Readex Pro، El Messiri، Grid Sans، Lalezar، Aref Ruqaa، Aref Ruqaa Ink، Reem Kufi، Amiri، Alexandria، أو Marhey. |
-| **الأرقام** | كما وردت في الكلام، أو أرقام لاتينية 123، أو أرقام عربية ١٢٣. |
-| **وصف المنشور** | مختصر، تعليمي، أو حكاية، بلهجة كلامك في الفيديو؛ مستقل عن الكلام اللي بيظهر على الفيديو. |
-| **هويتك** | الاسم والهاندل والمنصات وألوان البراند. |
-| **النهاية** | كلمة للكومنت، بطاقة متابعة، الختام المسجّل، أو من غيرهم. |
-
-ولفيديو واحد، قول **«الفيديو ده بس خليه زجاج مضيء»**؛ بروفايلك الأساسي يفضل محفوظ.
-
-<a id="styles"></a>
-
-## شوف الـ١١ ستايل
-
-لكل ستايل شكله وحركته وطريقته في شرح الفكرة. هذه لقطات توضيحية من الاستوديو نفسه، وتتغير النصوص والصور والتوقيت حسب محتوى فيديوك. اضغط على أي صورة لعرضها بحجمها الكامل. وإن لم تحدد ستايلًا، يختار المساعد الأنسب لمحتوى فيديوك ويذكر السبب في سطر واحد، واختيارك الصريح أو الثابت له الأولوية.
-
-<table>
-  <tr>
-    <td align="center" width="33%" valign="top">
-      <a href="docs/images/style-section-deck.jpg"><img src="docs/images/style-section-deck.jpg" alt="معاينة خطوات منظمة" width="100%"></a><br>
-      <b>خطوات منظمة</b><br><sub>Section Deck</sub><br>
-      عناوين عريضة ورقم قسم كبير، وأفكار مقسمة إلى خطوات وكروت واضحة.<br><sub>تصميم جديد · لقطة ثابتة</sub>
-    </td>
-    <td align="center" width="33%" valign="top">
-      <a href="docs/images/style-kinetic-paper.jpg"><img src="docs/images/style-kinetic-paper.jpg" alt="معاينة ورق متحرك" width="100%"></a><br>
-      <b>ورق متحرك</b><br><sub>Kinetic Paper</sub><br>
-      عناوين ضخمة على الورق، وشرائط حبر تكشف الفكرة، وتذكرة للعروض والدعوات.<br><sub>تصميم جديد · لقطة ثابتة</sub>
-    </td>
-    <td align="center" width="33%" valign="top">
-      <a href="docs/images/style-magazine-interview.jpg"><img src="docs/images/style-magazine-interview.jpg" alt="معاينة مجلة" width="100%"></a><br>
-      <b>مجلة</b><br><sub>Magazine Interview</sub><br>
-      صفحات بفصول مرقمة واقتباسات، وصفحة تُقلب بين المشاهد، وتقييم بالأعمدة لأداة أو فكرة.<br><sub>تصميم جديد · لقطة ثابتة</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="33%" valign="top">
-      <a href="docs/images/style-liquid-glass.jpg"><img src="docs/images/style-liquid-glass.jpg" alt="معاينة زجاج مضيء" width="100%"></a><br>
-      <b>زجاج مضيء</b><br><sub>Liquid Glass</sub><br>
-      كروت زجاجية فوق إضاءة ملونة، وعدسة تكبّر التفاصيل، ومقياسان يقارنان بين قيمتين.<br><sub>تصميم جديد · لقطة ثابتة</sub>
-    </td>
-    <td align="center" width="33%" valign="top">
-      <a href="docs/images/style-calligraphic-receipts.jpg"><img src="docs/images/style-calligraphic-receipts.jpg" alt="معاينة أدلة وأرقام" width="100%"></a><br>
-      <b>أدلة وأرقام</b><br><sub>Calligraphic Receipts</sub><br>
-      عنوان بخط الرقعة بجانب إيصال يعرض الدليل والأرقام سطرًا بسطر.<br><sub>تصميم جديد · لقطة ثابتة</sub>
-    </td>
-    <td align="center" width="33%" valign="top">
-      <a href="docs/images/style-paper-collage.jpg"><img src="docs/images/style-paper-collage.jpg" alt="معاينة كولاج" width="100%"></a><br>
-      <b>كولاج</b><br><sub>Paper Collage</sub><br>
-      قصاصات ورق ملونة وشريط لاصق، ولوحة تجمع الأفكار في مكان واحد.<br><sub>تصميم جديد · لقطة ثابتة</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="33%" valign="top">
-      <a href="docs/images/style-grid-glide.jpg"><img src="docs/images/style-grid-glide.jpg" alt="معاينة كلمات وكروت" width="100%"></a><br>
-      <b>كلمات وكروت</b><br><sub>Grid Glide</sub><br>
-      كلمات تنزلق إلى مكانها وكروت ثابتة تعرض لقطات حقيقية.<br><sub>لقطة ثابتة</sub>
-    </td>
-    <td align="center" width="33%" valign="top">
-      <a id="style-one-shot"></a>
-      <a href="docs/images/style-one-shot.jpg"><img src="docs/images/style-one-shot.jpg" alt="معاينة ونشوت" width="100%"></a><br>
-      <b>ونشوت</b><br><sub>One Shot</sub><br>
-      شرح بلقطة واحدة بلا قطع: كل خطوة تنمو من التي قبلها ثم يعود المشهد إلى بدايته.<br><sub>لقطة ثابتة</sub>
-    </td>
-    <td align="center" width="33%" valign="top">
-      <a id="style-cartoon"></a>
-      <a href="docs/images/style-cartoon.jpg"><img src="docs/images/style-cartoon.jpg" alt="معاينة كارتون" width="100%"></a><br>
-      <b>كارتون</b><br><sub>Cartoon</sub><br>
-      شخصية مرسومة تشرح بدلًا منك وتشير إلى البطاقات، وعنوان يُكتب كلمة بكلمة مع صوتك.<br><sub>لقطة ثابتة</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="33%" valign="top">
-      <a id="style-documentary"></a>
-      <a href="docs/images/style-documentary.jpg"><img src="docs/images/style-documentary.jpg" alt="معاينة وثائقي" width="100%"></a><br>
-      <b>وثائقي</b><br><sub>Documentary</sub><br>
-      خريطة بمسار أحمر يتنقل بين المدن، وبطاقات صور ممزقة الحواف، وحبيبات أرشيفية خفيفة.<br><sub>جديد · لقطة ثابتة</sub>
-    </td>
-    <td align="center" width="33%" valign="top">
-      <a id="style-layered-speaker"></a>
-      <a href="docs/images/style-layered-speaker.jpg"><img src="docs/images/style-layered-speaker.jpg" alt="معاينة حوالين المتكلم" width="100%"></a><br>
-      <b>حوالين المتكلم</b><br><sub>Layered Speaker</sub><br>
-      كلمة كبيرة خلفك، وكلمات تظهر حول رأسك، ودائرة مرسومة باليد على الفكرة المهمة.<br><sub>جديد · لقطة ثابتة</sub>
-    </td>
-  </tr>
-</table>
-
-هذه هي الأسماء نفسها التي تجدها في شاشة الاختيار. يأخذ «خطوات منظمة» ألوان علامتك، وتحتفظ الستايلات العشرة الأخرى بألوانها.
-
-**إن كنت تستخدم ستايلًا قديمًا:** في 4.0 دُمجت خمسة ستايلات في ستايلات أقرب إليها. «شرح بصري» أصبح ضمن «خطوات منظمة»، و«رحلة على ورق» ضمن «وثائقي»، و«تحريري» و«مقارنة ورأي» ضمن «مجلة»، و«تذاكر وحملات» ضمن «ورق متحرك». إذا كان ملفك الشخصي أو أحد مشاريعك يستخدم اسمًا منها، ينتقل تلقائيًا إلى الستايل الجديد، ولا تحتاج إلى أي إعداد.
-
-<a id="podcast-clipping"></a>
-
-## حلقة واحدة… مجموعة ريلز
-
-عندك بودكاست أو حوار أو شرح طويل؟ المساعد يقترح مقاطع من التفريغ اللي راجعته، وأنت تختار اللي له بداية ونهاية وفكرة مفهومة.
+Put a video in the `Raw` folder, open a new assistant session in the studio folder, and say:
 
 ```text
-رشّحلي من الفيديو Raw/example-podcast.mp4 مقاطع قصيرة بأفكار مستقلة.
-ورّيني المقترحات الأول، وبعد ما أختار جهّز كل مقطع بكابشن ومونتاج يناسبه.
+Edit Raw/my-video.mp4 as a reel for Instagram and TikTok.
+Show me the transcript, ask before removing any words, and open the editor so I can review with you.
 ```
 
-- الاختيار والقص بيتراجعوا معاك قبل تجهيز المقاطع.
-- كل مقطع له مشروعه ومحرره وتوقيت كلامه، حتى لو بدأ بعد أول عشر دقائق من التسجيل.
-- التصدير بيتم بالترتيب، والدفعة تقدر تكمل بعد التوقف باستخدام النتائج السليمة المطابقة.
-- لكل فيديو وصف منفصل للمنصات اللي اخترتها، يتراجع مع محتوى المقطع.
-- التسجيل الأصلي يفضل محفوظًا؛ كل مقطع ناتج حده الحالي **١٠ دقائق**.
+You receive a vertical MP4 in `Outputs`, an SRT subtitle file for recorded videos, an optional cover frame, and separate post descriptions for each platform.
 
-[دليل دفعات البودكاست للمساعد](instructions/PODCAST.md).
+## What it does
 
-<a id="use-cases"></a>
-
-## قول للمساعد عايز تعمل إيه
-
-| عندك إيه؟ | قول له |
+| | |
 | --- | --- |
-| **شرح أداة** | «خلّي كل خطوة تظهر وقت ما بشرحها، وورّيني المعاينة.» |
-| **مقارنة** | «اعرض الاختيارين جنب بعض مع كل نقطة بقولها.» |
-| **رحلة أو مؤتمر** | «رتّب المحطات والصور في رحلة واضحة، وحافظ على ترتيب كلامي.» |
-| **مقابلة** | «قسّم الحوار لفصول، وأبرز الاقتباسات واسم المتحدث.» |
-| **تسجيل شاشة** | «ركّز على الخطوات، وورّيني البيانات اللي تحتاج تغبيش.» |
-| **ستايل فيديو عجبك** | «اتعلّم أسلوب الفيديو Reference/reference-a.mp4 وطبّقه على فيديوي، وورّيني عينة قصيرة الأول.» |
-| **فكرة من غير تسجيل** | «اعمل موشن يشرح الفكرة دي من غير تسجيل، وورّيني النص قبل ما تبني المشاهد.» |
-| **مش عايز تظهر** | «حوّل الفيديو Raw/my-video.mp4 لستايل كارتون بشخصية مرسومة تشرح بدلي.» |
-| **صوت اتعدّل** | «بدّل الصوت بالتسجيل الجديد بنفس المدة والتوقيت، وسيب الصورة زي ما هي، واحفظ نسخة جديدة.» |
-| **مشهد محتاج تصحيح** | «صلّح العنوان في المشهد ده، واحتفظ بالأصل والصوت.» |
-| **رندر وقف** | «كمّل نفس الرندر، واستخدم الأجزاء السليمة لو الملفات والإعدادات ما اتغيّرش فيها حاجة.» |
+| **Edits recordings** | Local transcription you can correct word by word, pause trimming that never removes a word, and cut suggestions that wait for your approval. Handles iPhone HDR and variable frame rate footage. |
+| **Animates ideas** | Scenes chosen by meaning: counters, charts, chats, maps, rebuilt screens, flows and comparisons. When no ready scene fits, the assistant writes one for your project with fields you can edit. |
+| **Writes Arabic properly** | Eleven headline animations that keep letters joined, live kashida stretching, 15 font choices, and a check that stops delivery on missing glyphs or broken joining. |
+| **Learns from a reference** | Breaks down a reel you name into cuts, on-screen text, music and effects, then drafts a style recipe for your own video. |
+| **Splits long talks** | Suggests stand-alone clips from a podcast or interview, then prepares and exports the ones you pick in order. |
+| **Designs sound** | Synthesised effects plus 28 recorded CC0 sounds, placed on real changes in the picture and mixed under your voice. |
+| **Checks before delivery** | Instagram Reels safe areas, distance from your face, loudness and encoding. A failed check stops the export. |
+| **Resumes and revises** | Continues an interrupted render, replaces only the audio, or re-renders only the changed part of the picture. |
 
-تعديل جزء من الصورة بيوفّر إعادة رندر مشاهد المونتاج كلها؛ الصورة الكاملة بتعدّي على ترميز خفيف وفحص قبل حفظ النسخة الجديدة. [دليل التعديلات والاستكمال](instructions/PRODUCTION.md).
+### Pick a starting point
 
-<a id="delivery-quality"></a>
+| | Edit a recording | Motion without a recording | Batch from a podcast |
+| --- | --- | --- | --- |
+| **You provide** | One video | An idea and its text | One long video |
+| **Transcript** | Yes, you review it | Not needed | Yes, you review it |
+| **You appear on screen** | Yes, or use the Cartoon style | No | Yes |
+| **SRT file** | Yes | No | Yes, per clip |
+| **Result** | One reel | One reel | A set of clips, up to 10 minutes each |
+| **Guide** | [Editing](instructions/EDITING.md) | [Graphics](instructions/GRAPHICS.md) | [Podcast](instructions/PODCAST.md) |
 
-## راجع شغلك في محرر حي… ثم استلم ملفك
+### The live editor
 
-يفتح المحرر من أول مسودة جاهزة ويبقى مفتوحًا، فترى الكابشن والمشاهد تتغيّر أمامك وأنت تتحدث مع المساعد. يمكنك إيقاف المتابعة وتعديل أي شيء بيدك: نص الكابشن وتوقيته، والمشاهد، والقص، والمؤثرات، وحركات الكاميرا، وخط هذا الفيديو وأرقامه من تبويب «المظهر». كل تعديل يمكن التراجع عنه، وتبقى نسخك السابقة في «السجل» لتعود إليها.
+The editor opens with the first draft and stays open while the assistant works. Change caption text and timing, scenes, cuts, effects, camera moves, font and digits. Every change can be undone, and earlier versions stay in the history.
 
-<p align="center"><a href="docs/images/readme/shot-editor.jpg"><img src="docs/images/readme/shot-editor.jpg" alt="محرر المراجعة المباشر: المعاينة والخط الزمني ولوحات الكابشن والمشاهد والمظهر" width="100%"></a></p>
+<p align="center"><img src="docs/images/readme/shot-editor.png" alt="The live review editor with preview, caption and scene panels, and a timeline" width="100%"></p>
+<p align="center"><sub>Real screenshot of the editor with a bundled example project. The interface is in Arabic.</sub></p>
 
-<p align="center"><sub>محرر المراجعة. اضغط على الصورة لعرضها بحجمها الأصلي.</sub></p>
+## Styles
 
-قبل التسليم يفحص الاستوديو مناطق **Instagram Reels** الآمنة وموضع الوجه والصوت وشروط التصدير، وتبقى الرسومات بعيدة عن وجهك، وما يفشل في أي فحص يقف عنده التسليم حتى يُصلَح. [التقنيات والفحوصات](instructions/TECHNIQUES.md).
-
-<a id="publish"></a>
-
-### ما الذي تستلمه
-
-تستلم **MP4 رأسيًا في `Outputs`**، ومعه في فيديوهات التسجيل ملف الترجمة **SRT** بتوقيت الفيديو بعد القص وبالكلمات التي راجعتها، وغلاف من لقطة تختارها إن أردت. ويكون وصف المنشور في **`PUBLISH_PACK.md`** داخل مشروع الفيديو في `Projects`: وصف مستقل لإنستجرام وتيك توك، وعنوان ووصف لـYouTube Shorts، بلهجة كلامك في الفيديو، مع النص البديل لإنستجرام والحقوق التي توفرها. يبدأ الوصف بكلمة البحث، ويذكر أسماء الأدوات التي يبحث عنها الناس، ويشوّق لمن لم يشاهد الفيديو دون أن يحرقه.
-
-<a id="showcase"></a>
-<a id="examples"></a>
-<a id="camera-explainers"></a>
-<a id="product-explainers"></a>
-
-## شوف أمثلة من الشغل
-
-**يمين: التصوير الأصلي. شمال: بعد المونتاج.** اضغط على المثال عشان تشوف المقطع.
+Eleven styles, each with its own type, motion and sound. Name one, fix one in your settings, or let the assistant choose and tell you why.
 
 <table>
   <tr>
-    <td align="center" width="50%"><a href="https://store.pyraai.cloud/wp-content/uploads/2026/09/reel-studio-v1-before-after-card.mp4"><img src="docs/media/before-after-card.gif" alt="قبل وبعد: المتحدث داخل بطاقة مع كروت للشرح" width="100%"></a><br><b>أنت داخل بطاقة</b></td>
-    <td align="center" width="50%"><a href="https://store.pyraai.cloud/wp-content/uploads/2026/09/reel-studio-v1-before-after-split.mp4"><img src="docs/media/before-after-split.gif" alt="قبل وبعد: فكرة في الأعلى ومتحدث في الأسفل" width="100%"></a><br><b>الفكرة مع المتحدث</b></td>
+    <td align="center" width="25%" valign="top"><a href="instructions/styles/section-deck.md"><img src="docs/images/style-section-deck.jpg" alt="Section Deck style" width="100%"></a><br><b>Section Deck</b><br><sub>Bold headings and numbered steps</sub></td>
+    <td align="center" width="25%" valign="top"><a href="instructions/styles/kinetic-paper.md"><img src="docs/images/style-kinetic-paper.jpg" alt="Kinetic Paper style" width="100%"></a><br><b>Kinetic Paper</b><br><sub>Poster type and ink strips</sub></td>
+    <td align="center" width="25%" valign="top"><a href="instructions/styles/magazine-interview.md"><img src="docs/images/style-magazine-interview.jpg" alt="Magazine Interview style" width="100%"></a><br><b>Magazine Interview</b><br><sub>Chapters, quotes and turning pages</sub></td>
+    <td align="center" width="25%" valign="top"><a href="instructions/styles/liquid-glass.md"><img src="docs/images/style-liquid-glass.jpg" alt="Liquid Glass style" width="100%"></a><br><b>Liquid Glass</b><br><sub>Glass panels over coloured light</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%" valign="top"><a href="instructions/styles/calligraphic-receipts.md"><img src="docs/images/style-calligraphic-receipts.jpg" alt="Calligraphic Receipts style" width="100%"></a><br><b>Calligraphic Receipts</b><br><sub>Ruqaa headline beside a receipt</sub></td>
+    <td align="center" width="25%" valign="top"><a href="instructions/styles/paper-collage.md"><img src="docs/images/style-paper-collage.jpg" alt="Paper Collage style" width="100%"></a><br><b>Paper Collage</b><br><sub>Cut paper and tape</sub></td>
+    <td align="center" width="25%" valign="top"><a href="instructions/styles/grid-glide.md"><img src="docs/images/style-grid-glide.jpg" alt="Grid Glide style" width="100%"></a><br><b>Grid Glide</b><br><sub>Words glide in beside real screens</sub></td>
+    <td align="center" width="25%" valign="top"><a href="instructions/styles/one-shot.md"><img src="docs/images/style-one-shot.jpg" alt="One Shot style" width="100%"></a><br><b>One Shot</b><br><sub>One unbroken take, no cuts</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%" valign="top"><a href="instructions/styles/cartoon.md"><img src="docs/images/style-cartoon.jpg" alt="Cartoon style" width="100%"></a><br><b>Cartoon</b><br><sub>A drawn narrator explains for you</sub></td>
+    <td align="center" width="25%" valign="top"><a href="instructions/styles/documentary.md"><img src="docs/images/style-documentary.jpg" alt="Documentary style" width="100%"></a><br><b>Documentary</b><br><sub>Paper maps with a red route</sub></td>
+    <td align="center" width="25%" valign="top"><a href="instructions/styles/layered-speaker.md"><img src="docs/images/style-layered-speaker.jpg" alt="Layered Speaker style" width="100%"></a><br><b>Layered Speaker</b><br><sub>Big words behind and around you</sub></td>
   </tr>
 </table>
 
-الأمثلة دي من أعمال **محمد عبده** بالنظام الكامل اللي اتبنى منه Reel Studio. مشاهدها اتصمّمت لمحتواها؛ الحزمة فيها الأدوات القابلة للاستخدام الموضّحة فوق، والنتيجة بتعتمد على فيديوك واختياراتك ومراجعتك.
+These are frames rendered by the studio itself with sample text. Section Deck takes your brand colours; the others keep their own. Full guide: [Styles](instructions/STYLES.md).
 
-<details>
-<summary><b>أمثلة أكتر: موشن، مؤتمرات، بودكاست، وشرح عملي</b></summary>
+## How it works
 
-<table>
-  <tr>
-    <td align="center" width="50%"><img src="docs/media/motion-explainer.gif" alt="مقتطف صامت من شرح API vs MCP بمخطط متحرك" width="250"><br><b>شرح بالموشن</b></td>
-    <td align="center" width="50%"><img src="docs/media/showcase-event-reel.gif" alt="مقتطف من ريل مؤتمر يجمع المتحدث ومشاهد الحدث" width="250"><br><b>مؤتمر ورحلة</b></td>
-  </tr>
-  <tr>
-    <td align="center" width="50%"><img src="docs/media/showcase-podcast.gif" alt="مقتطف من مجموعة ريلز لبودكاست عن الأتمتة" width="250"><br><b>مقاطع من بودكاست</b></td>
-    <td align="center" width="50%"><img src="docs/media/showcase-canva-tutorial.gif" alt="شرح ChatGPT وCanva بتسجيل شاشة وتوضيحات" width="250"><br><b>شرح عملي</b></td>
-  </tr>
-  <tr>
-    <td align="center" width="50%"><img src="docs/media/showcase-clinic-workflow.gif" alt="رحلة عميل تتشرح بكروت وروابط متحركة" width="250"><br><b>خطوات ورحلة عميل</b></td>
-    <td align="center" width="50%"><img src="docs/media/showcase-reel-factory.gif" alt="مقتطف صامت من إعلان ثلاثي الأبعاد للنظام الكامل" width="250"><br><b>إعلان مخصّص بالنظام الكامل</b></td>
-  </tr>
-</table>
+<p align="center"><img src="docs/images/readme/workflow.png" alt="Workflow: your recording goes through transcript, cut, scenes, sound, review and delivery" width="100%"></p>
 
-<details>
-<summary><b>كولاج، كتابة عربية، وأمثلة تانية</b></summary>
+A production manager plans the edit and hands bounded jobs to specialist agents. Only the manager writes to your project and talks to you.
 
-<table>
-  <tr>
-    <td align="center" width="33%"><a href="https://store.pyraai.cloud/wp-content/uploads/2026/09/reel-studio-v1-loop-collage.mp4"><img src="docs/media/collage.jpg" alt="كولاج ورقي من ريل حقيقي" width="100%"></a><br><b>كولاج</b></td>
-    <td align="center" width="33%"><a href="https://store.pyraai.cloud/wp-content/uploads/2026/09/reel-studio-v1-loop-calligraphy.mp4"><img src="docs/media/calligraphy.jpg" alt="كتابة عربية من ريل حقيقي" width="100%"></a><br><b>كتابة عربية</b></td>
-    <td align="center" width="33%"><a href="https://store.pyraai.cloud/wp-content/uploads/2026/09/reel-studio-v1-loop-data-story.mp4"><img src="docs/media/data-story.jpg" alt="رسوم توضح أرقامًا وبيانات" width="100%"></a><br><b>شرح أرقام</b></td>
-  </tr>
-</table>
+<p align="center"><img src="docs/images/readme/team.png" alt="The production manager and its eight specialist agents" width="100%"></p>
 
-<p align="center"><img src="docs/media/showcase-gold-flight.gif" alt="مقتطف صامت من إعلان الرحلة الذهبية المخصّص" width="250"></p>
+### Architecture
 
-</details>
+<p align="center"><img src="docs/images/readme/architecture.png" alt="Architecture: assistant guides drive local scripts, which drive the Remotion engine and media tools and write to your workspace" width="100%"></p>
 
-معاينات GIF المعروضة في الصفحة صامتة. إعلانات 3D والتعليق الصوتي المولّد فيها شغل مخصّص من النظام الكامل؛ الحزمة بتشتغل على تسجيلك، وما بتضيفش توليد صوت أو قالب الإعلانات دي.
-
-[مصادر الأمثلة وحقوقها](docs/media/README.md).
-
-</details>
-
-<a id="update"></a>
-
-## عندك نسخة؟ حدّثها بنفس الطريقة
-
-قول للمساعد **«حدّث الاستوديو»**. وبعد ما يخلص، افتح جلسة جديدة في نفس الفولدر عشان يقرأ التعليمات الجديدة.
-
-ملفات التحديث منفصلة عن بروفايلك وتسجيلاتك ومشاريعك وتصديراتك. لو ملفات النظام نفسها متعدّلة، التحديث يقف ويوضح لك بدل ما يستبدلها.
-
-لو ظهر خطأ، ابعته للمساعد عشان يحدد سببه. احتفظ بالنسخة القديمة لو احتجت تجهيز فولدر جديد؛ حذف مشاريعك مش خطوة مطلوبة للتحديث.
-
-[آخر إصدار](https://github.com/mohamedabdou-ai/reel-studio/releases/latest) · [الجديد في كل نسخة](CHANGELOG.md).
-
-<details>
-<summary>الإصدارات السابقة</summary>
-
-<a id="whats-new-3-0"></a>
-
-## الجديد في 3.0: فريق مونتاج يعمل لأجلك، وستايلان جديدان، ومحرر أقوى
-
-| الجديد | فائدته في عملك |
+| Path | What is in it |
 | --- | --- |
-| **مدير مونتاج يقود فريقًا** | يوزّع المدير العمل على مساعدين متخصصين في التحليل والتخطيط وتجهيز الأصول والصوت والمونتاج وفحص الجودة والتسليم، ويراجع ما يرجعون به قبل أن يدخل فيديوك. هو وحده من يكتب في مشروعك ويتحدث معك. |
-| **ستايل «ونشوت»** | شرح بلقطة واحدة بلا قطع: كل خطوة تنمو من التي قبلها ثم يعود المشهد إلى بدايته، فيتكرر الفيديو بسلاسة. مناسب لشرح أداة من فتحها حتى النتيجة. |
-| **ستايل «كارتون»** | شخصية مرسومة تشرح بدلًا منك، تشير إلى البطاقات وتتحرك مع صوتك، والعنوان يُكتب كلمة بكلمة. تختار شكلها من إعدادات جاهزة، ولا تحتاج أن تظهر في الفيديو. |
-| **حركة تختارها الفكرة** | يختار المساعد حركة كل جزء حسب معناه من مكتبة لكل عنصر فيها شرح لمتى يناسب وحدوده، ومعها فكرتان جديدتان: طلب واحد يختار مساره حسب شرط، وكروت تتصفّى حسب معايير. |
-| **ستايل يُختار بفهم** | يختار المساعد الستايل المناسب لفكرة الفيديو ويذكر السبب في سطر واحد، واختيارك الصريح أو الثابت له الأولوية. |
-| **سكتات تناسب نوع الفيديو** | في الشروحات والنصائح تُختصر السكتات الطويلة تلقائيًا دون حذف أي كلمة، وفي الحكايات والآراء والنكات تبقى السكتات المقصودة ويسألك المساعد عنها مرة واحدة. |
-| **تبويب «المظهر» في المحرر** | غيّر خط الفيديو وتجميع كلمات الكابشن وشكله وشكل الأرقام، وشاهد النتيجة فورًا دون المساس بإعداداتك المحفوظة. |
-| **مؤثرات تسمعها في المعاينة** | تسمع كل مؤثر صوتي في مكانه وبمستواه أثناء المعاينة، مع زر لإيقافها، ويبقى التصدير النهائي كما هو. |
-| **مشاهد جاهزة في المحرر** | أضف من «مشهد جديد» النقاط أو الرقم أو العدّاد أو النتيجة أو الجملة الكبيرة أو دعوة التعليق والمتابعة، أو أي فكرة من أفكار الحركة. ولا يخرج الفيديو النهائي وفيه رقم أو نص تجريبي. |
-| **شكل الأرقام باختيارك** | أرقام لاتينية 123 أو عربية ١٢٣ على الشاشة وفي الكابشن، وإن لم تختر يبقى كل رقم كما ورد. |
-| **عناوين عربية وثلاثة خطوط جديدة** | تظهر العناوين الثابتة في بطاقات التعليق والمتابعة وغيرها بالعربية حين يكون نص البطاقة عربيًا، وأُضيفت خطوط Noto Kufi Arabic وReadex Pro وEl Messiri. |
-| **ملف ترجمة SRT بجانب الفيديو** | عند تسليم فيديو مسجَّل يوضع بجانب الفيديو النهائي ملف ترجمة SRT بتوقيت الفيديو بعد القص وبالكلمات التي راجعتها. |
-| **تعديلاتك في أمان** | لا يعيد المساعد بناء الفيديو فوق تعديلاتك في المحرر دون علمك، ويحتفظ بالنسخ السابقة في «السجل»، وأوامر التصدير والفحص لا تكتب خارج مجلد المشروع ولا تلمس تسجيلاتك الأصلية. |
-| **أسئلة أقل أثناء العمل** | في Claude Code تعمل أوامر الاستوديو اليومية دون سؤال بعد أن تثق في المجلد مرة واحدة. |
-| **تحديثات رسمية فقط** | يصل التحديث من الإصدارات المنشورة فقط، ولا يصل إليك عمل قيد التجربة. |
+| [`AGENTS.md`](AGENTS.md), `.claude/`, `.agents/` | Entry point, agents and skills for Claude Code and Codex |
+| [`instructions/`](instructions) | Guides the assistant follows: editing, styles, sound, review, delivery |
+| [`scripts/`](scripts) | Setup, settings, editing, rendering and checks (Node.js, some Python) |
+| [`engine/`](engine) | Remotion and React scenes, styles, motion library and the live editor |
+| [`Sound-Kits/`](Sound-Kits) | Sound recipes and CC0 recordings with a source ledger |
+| [`tests/`](tests) | Automated tests |
+| `Raw/`, `Projects/`, `Outputs/`, `Tools/`, `state/` | Your files and downloaded tools; ignored by Git and untouched by updates |
 
-جرّب أن تقول: **«عدّل الفيديو Raw/my-video.mp4، واختر الستايل المناسب واشرح لي السبب»**.
+## Configuration
 
-للتحديث قل **«حدّث الاستوديو»**، ثم افتح جلسة جديدة. بعد التحديث تُنفَّذ خطوات التجهيز مرة واحدة، ومنها تنزيل الخطوط الجديدة. ملفك الشخصي ومشاريعك محفوظة. [سجل التغييرات](CHANGELOG.md).
+Say **«افتح إعداداتي»** or run `node scripts/studio.mjs settings`. Each choice can be fixed or left automatic, and you can override it for a single video.
 
-<a id="whats-new-2-5"></a>
+<p align="center"><img src="docs/images/readme/shot-settings.png" alt="The settings screen on the style step" width="100%"></p>
+<p align="center"><sub>Real screenshot of the settings screen.</sub></p>
 
-## الجديد في 2.5: كلمات وكروت وتجهيز أسهل
+The screen saves `PROFILE.json`, which stays on your PC:
 
-| الجديد | فائدته في عملك |
+```json
+{
+  "schemaVersion": 3,
+  "name": "Your name or brand",
+  "handle": null,
+  "language": "ar-EG",
+  "ending": {"followCard": false, "ctaDefault": null, "signOff": null},
+  "brand": {"primary": "#121214", "accent": "#FF4D2E", "background": null, "text": null},
+  "platforms": ["instagram", "tiktok"],
+  "preferences": {
+    "style": {"mode": "fixed", "value": "kinetic-paper"},
+    "captionsGrouping": {"mode": "auto", "value": null},
+    "captionsPresentation": {"mode": "auto", "value": null},
+    "font": {"mode": "fixed", "value": "Cairo"},
+    "writingStyle": {"mode": "auto", "value": null},
+    "palette": {"mode": "auto", "value": null}
+  }
+}
+```
+
+Check it with `node scripts/profile.mjs check`. All fields are described in [Settings](instructions/SETTINGS.md).
+
+| Command | Purpose |
 | --- | --- |
-| **ستايل «كلمات وكروت»** | كلمات تنزلق إلى مكانها داخل تصميم مكتمل، وكروت ثابتة تعرض لقطات حقيقية من الأداة أو الشاشة التي تشرحها؛ مناسب لشروحات مثل «خمس أدوات» أو «ثلاث خطوات». |
-| **مشاهد وخاتمة مخصصة له** | فصل برقم ترتيبي وشارة للأداة، وكرت بنقاط وسطر مميز، وأسطر للمقدمة والخلاصة، ثم خاتمة للتعليق وأخرى للمتابعة بنفس لغة الستايل. تُعدَّل كلها من المحرر. |
-| **صوت هادئ ومحدود** | نبضات منخفضة عند القطعات والشارات فقط، دون مؤثرات على الكلمات؛ تُولَّد محليًا ولا تحتاج إلى ملفات صوت. |
-| **خط للعربية واللاتينية معًا** | الأسماء والأرقام اللاتينية بخط Inter، والعربية بخط IBM Plex Sans Arabic، في خيار خط واحد اسمه Grid Sans. |
-| **ستايلات أنظف وتطوير أسرع** | لكل ستايل مجلد ودليل مستقل، فتصل الستايلات القادمة أسرع وبأمان أكبر. شكل الستايلات الأحد عشر السابقة لم يتغير. |
-| **تجهيز كامل من أول مرة** | يُنزِّل التثبيت الأول أداة التفريغ الصوتي (نحو ١.٥ جيجابايت) مع باقي الأدوات، فيعمل أول فيديو مباشرة دون انتظار تنزيل إضافي. |
-| **مستوى صوت صحيح للفيديوهات الهادئة** | إذا كان الفيديو بلا صوت بشري ومؤثراته خافتة، يطبق الاستوديو تصحيحًا واحدًا محدودًا حتى يقترب من مستوى الصوت المطلوب في المنصات، ولا يتغير أي فيديو كان مطابقًا من قبل. |
-| **اقتراح للتنويع** | يدخل هذا الستايل ضمن اقتراحات المساعد التلقائية، وتتراجع الستايلات التي استخدمتها مؤخرًا لصالح التنويع، والقرار لك دائمًا. |
+| `node scripts/studio.mjs setup` | Install or resume the installation |
+| `node scripts/studio.mjs status` | Show setup progress |
+| `node scripts/studio.mjs settings` | Open the settings screen |
+| `node scripts/studio.mjs doctor --quick` | Check the installation without rendering |
+| `node scripts/studio.mjs doctor` | Render and check a test reel |
+| `node scripts/studio.mjs check` | Look for a new release |
+| `node scripts/studio.mjs update` | Install the newest release |
 
-جرّب أن تقول: **«اصنع شرحًا من ثلاث خطوات بستايل كلمات وكروت، وجهّز لقطة شاشة لكل خطوة»**.
+### What leaves your PC
 
-للتحديث قل **«حدّث الاستوديو»**، ثم افتح جلسة جديدة. بعد التحديث تُنفَّذ خطوات التجهيز مرة واحدة، ومنها تنزيل الخط الجديد Inter وأداة التفريغ الصوتي إن لم تكن لديك. ملفك الشخصي ومشاريعك محفوظة. [سجل التغييرات](CHANGELOG.md).
+- **Setup and updates** download tools from their official sources and check this repository for releases.
+- **Extra listening** is optional. It sends one reel you name to Google Gemini, with your own key and your consent each time.
+- **Usage statistics** are off. The code inherited from Reel Studio has no destination configured here, so it records and sends nothing.
 
-<a id="whats-new-2-3"></a>
+## Troubleshooting
 
-## الجديد في 2.3: موشن على مقاس فكرتك
+Tell the assistant **«افحص النظام»**, or run `node scripts/studio.mjs status` and look at `reason`.
 
-| الجديد | فايدته في شغلك |
+| Reason | What to do |
 | --- | --- |
-| **مشهد مخصوص للفكرة** | المساعد يقدر يبني رسم أو حكاية بصرية جديدة، وتعدّل كلامها وتوقيتها في نفس المحرر. |
-| **ستايل له طريقة إخراج** | يراجع الريفرنس اللي اخترته، ويستخلص منه الإيقاع وتكوين المشهد والحركة، ويطبّقهم على محتواك. |
-| **أصول تخدم الشرح** | يختار الصورة أو اللقطة أو الرسم المناسب للفكرة، ويجهّزه ويراجعه معاك. |
-| **حركة على الكلمة المهمة** | اقتراحات لحركات تأكيد بسيطة حسب كلامك وأدائك، مع مراجعتك قبل تطبيقها. |
-| **الشرح كبير وأنت ظاهر** | خلي مشهد الشرح ياخد مساحته، وصورتك تظهر في نافذة صغيرة مناسبة. |
-| **تسليم أوسع للنشر** | وصف لإنستجرام وتيك توك، وعنوان ووصف لـYouTube Shorts حسب منصاتك، مع النص البديل والحقوق اللي وفّرتها. |
+| `path` | Move the studio to a short local path with no `package.json` in any folder above it. |
+| `network`, `timeout` | Run setup again. It resumes where it stopped. Check your VPN or proxy if it repeats. |
+| `disk-full` | Free the space named in the message, or move the folder to another drive. |
+| `file-locked` | Exclude the folder from antivirus scanning and OneDrive sync, then run setup again. |
+| `hash` | A proxy or security tool may have changed the download. Run setup again. |
+| `missing-runtime` | Install Microsoft's [x64 Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe), then run setup again. |
+| `unknown` | Read `state/setup.log`. |
 
-جرّب تقول: **«اعمل مشهد يوضح إزاي الأفكار المتفرقة تتحول لخطة واضحة، وخلي نفس العناصر تتحرك وتوصل النتيجة»**.
+**macOS, Linux or mobile?** Not supported. Setup stops before downloading anything.
 
-للتحديث قول **«حدّث الاستوديو»**، وبعده افتح جلسة جديدة. بروفايلك ومشاريعك محفوظين.
+Still stuck? [Open an issue](https://github.com/youneselhafili/Reel-Studio/issues/new) with your version, the step that stopped and the error text. Remove personal details from logs and screenshots first.
 
-<a id="whats-new-2-2"></a>
+## Contributing
 
-## الجديد في 2.2: الفكرة تتحرك وتتوضح قدامك
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before changing the studio. To add a style, follow the [style checklist](instructions/STYLE-AUTHORING.md). Release notes are in [CHANGELOG.md](CHANGELOG.md).
 
-| الجديد | فايدته في شغلك |
-| --- | --- |
-| **موشن من غير تصوير** | اشرح فكرتك برسوم متحركة، حتى لو معندكش تسجيل أو تعليق صوتي. المساعد يجهّزها في نفس المحرر. |
-| **حركة توضح العلاقة** | نفس الرسائل تتجمع في لوحة، وبعدها النتيجة المهمة تكبر قدام المشاهد؛ الحركة بتحافظ على معنى العناصر. |
-| **أفكار موشن قابلة للتعديل** | تحويلات، خطوات، عدسات وتركيز، مع كتابة متحركة ومقارنة بالصور اللي اخترتها. تراجع الكلام والتوقيت من المحرر. |
-| **اختيار أوسع لذوقك** | الترشيح يقارن الـ١١ ستايل، واختيارك لفيديو واحد أو اختيارك الثابت يفضل له الأولوية. |
-| **كابشن جاهز من غير تكرار** | لو الفيديو عليه ترجمة بالفعل، المساعد يقدر يخفي الطبقة الإضافية ويحافظ على النص والتوقيت للمراجعة والقص. |
-| **راجع شغلك من البداية** | افتح المحرر بعد التجهيز، وشوف المشاهد وعدّلها قبل التصدير. |
+## License and attribution
 
-جرّب تقول: **«اعمل موشن يوضح إزاي الرسائل المتفرقة تتجمع في لوحة واحدة، وورّيني الفكرة قبل التصدير»**.
+Younes Studio is maintained by [Younes El Hafili](https://github.com/youneselhafili) and released under the [Apache License 2.0](LICENSE).
 
-عندك نسخة؟ قول **«حدّث الاستوديو»**، وبعد التحديث افتح جلسة جديدة. بروفايلك ومشاريعك يفضلوا محفوظين. [سجل التغييرات](CHANGELOG.md).
+It is based on **Reel Studio 4.1.2**, Copyright 2026 Mohamed Abdou. The editing engine, styles and tooling come from that project. This version changes the name, visual identity, documentation, support links and usage statistics; [MODIFICATIONS.md](MODIFICATIONS.md) lists the changed files. Younes Studio is not affiliated with or endorsed by the original author.
 
-<a id="whats-new-2-1"></a>
+Third-party tools keep their own licenses, listed in [NOTICE.md](NOTICE.md). Check two before commercial use:
 
-## الجديد في 2.1: وصف منشور بيشوّق من غير ما يحرق الفيديو
-
-| الجديد | فايدته في شغلك |
-| --- | --- |
-| **وصف بيساعد على انتشار فكرتك** | كلمة البحث في أول سطر، وأسماء الأدوات اللي الناس بتدوّر عليها، وتشويقة للي ما شافش الفيديو، من غير ما الوصف يحرق الفيديو. |
-| **بلهجتك** | الوصف بيتكتب باللهجة اللي بتتكلّم بيها في الفيديو: خليجي، مصري، شامي أو غيرهم. ولو اللهجة مش واضحة، المساعد بيسألك مرة واحدة. |
-| **فحص قبل التسليم** | قبل ما يتعمل `PUBLISH_PACK.md` الوصف بيتفحص: لو نقل جُمل من كلامك، أو كرّر نفس النص على إنستجرام وتيك توك، أو استخدم هاشتاجات حشو زي #fyp، المساعد بيكتبه من جديد. |
-
-عندك نسخة؟ قول **«حدّث الاستوديو»**. [تفاصيل إصدار 2.1.0](https://github.com/mohamedabdou-ai/reel-studio/releases/tag/v2.1.0) · [سجل التغييرات](CHANGELOG.md).
-
-<a id="whats-new-2-0"></a>
-<a id="motion-explainers"></a>
-
-## إيه الجديد في 2.0؟
-
-| الجديد | فايدته في شغلك |
-| --- | --- |
-| **٤ ستايلات جديدة** | زجاج مضيء للشرح، تذاكر وحملات للعروض، حوار مجلة للمقابلات، ورحلة على ورق للمحطات والمؤتمرات. |
-| **٦ مشاهد تشرح المعنى** | عدسة، مقارنة بمقياس واحد، تذكرة، أسئلة وتعليقات، فصل واقتباس، وخريطة بمحطات وصور. |
-| **استكمال الرندر** | لو التصدير وقف، كرّر نفس الطلب؛ الأجزاء السليمة تتستخدم تاني لما الملفات والإعدادات ما تتغيّرش. |
-| **تعديل الصوت لوحده** | بدّل التسجيل أو ظبّط المزيكا والمؤثرات في نسخة جديدة تحافظ على الصورة؛ مدة الصوت وتوقيته لازم يتوافقوا مع الفيديو. |
-| **تعديل جزء من الصورة** | المساعد يعيد رندر الفريمات المتغيّرة، ويجهّز النسخة الكاملة مع الاحتفاظ بصوت الأصل. |
-| **دفعات بودكاست منظمة** | مقترحات تراجعها، مقاطع تختارها، وتجهيز وتصدير بالترتيب مع استكمال الدفعة بعد التوقف. |
-
-الستايلات السابقة وإعداداتك موجودة. [تفاصيل إصدار 2.0.0](https://github.com/mohamedabdou-ai/reel-studio/releases/tag/v2.0.0) · [سجل التغييرات](CHANGELOG.md).
-
-</details>
-
-## أسئلة سريعة
-
-<details>
-<summary><b>ينفع على الموبايل أو Mac؟</b></summary>
-
-التجهيز الحالي مخصص لـWindows 64-bit. الموبايل وmacOS مش مدعومين حاليًا.
-
-</details>
-
-<details>
-<summary><b>الفيديوهات بتترفع؟ وبينشر بدلّي؟</b></summary>
-
-التفريغ والرندر والفحوصات بتتم على جهازك. Reel Studio نفسه ما بيرفعش فيديوهاتك ولا بينشرها؛ استخدام المساعد بيخضع لإعدادات وخصوصية الخدمة اللي تختارها. بتراجع الملف ووصف المنشور وتنشر بنفسك.
-
-يجري تفكيك الريل المرجعي بالكامل على جهازك. والاستثناء الوحيد خيار «الأذن الإضافية» الاختياري: يرسل الريل المسمّى وحده إلى Google Gemini، بمفتاحك أنت وبموافقتك الصريحة في كل مرة، ولا يعمل تلقائيًا.
-
-لمعرفة أن التحديثات تصل وتعمل، يرسل الاستوديو إشارة صغيرة عند نجاح التثبيت، وإشارة عند استخدامه مرة واحدة في اليوم على الأكثر. ويرسل أيضًا إشارة عند تسليم فيديو نهائي تحمل اسم الستايل فقط، وإشارة إذا توقف التثبيت تحمل اسم الخطوة التي توقف عندها، ونوع السبب فقط من قائمة ثابتة مثل انقطاع الشبكة أو امتلاء القرص. تحمل كل إشارة رقم الإصدار ومعه رمز عشوائي خاص بهذا التثبيت لا يدل عليك. لا تُرسل أسماء أو فيديوهات أو ملفات من جهازك. لإيقاف هذه الإشارات تمامًا، اطلب من المساعد ضبط متغير البيئة `REEL_STUDIO_STATS` على `off`.
-
-</details>
-
-<details>
-<summary><b>أحتاج برنامج مونتاج أو أكتب أوامر؟</b></summary>
-
-المساعد بيجهّز الأدوات ويشغّلها. أنت تختار وتراجع وتتكلّم معاه بالكلام العادي، وتقدر تعدّل من محرر المراجعة.
-
-</details>
-
-<details>
-<summary><b>تحتاج مساعدة مباشرة، أو تريد دعم المشروع؟</b></summary>
-
-احجز جلسة خاصة عبر الإنترنت مع صانع الاستوديو. تشارك شاشتك ونعمل معًا على جهازك: التثبيت، أو حل خطأ، أو ضبط ريل حتى يخرج كما تريد. الأداة مجانية، والجلسة اختيارية تُدفع مرة واحدة، ومقابلها يدعم تطوير Reel Studio.
-
-[احجز جلستك الاستشارية اليوم](https://store.pyraai.cloud/product/reel-studio/)
-
-</details>
-
-<details>
-<summary><b>التجهيز وقف أو عايز تبلغ عن مشكلة؟</b></summary>
-
-ابعت للمساعد رسالة الخطأ. ولو هتفتح [Issue](https://github.com/mohamedabdou-ai/reel-studio/issues/new)، اكتب الإصدار والخطوة اللي وقفت ورسالة الخطأ، واحذف أي بيانات شخصية من الصور والسجلات.
-
-وإذا أردت أن نحلها معك مباشرة على جهازك في جلسة خاصة اختيارية ومدفوعة: [احجز جلستك الاستشارية اليوم](https://store.pyraai.cloud/product/reel-studio/).
-
-</details>
-
-## أدلة للمساعد والمساهمين
-
-| الدليل | هتلاقي فيه إيه؟ |
-| --- | --- |
-| [AGENTS.md](AGENTS.md) | نقطة البداية والتثبيت وطريقة التعامل مع صاحب الفيديو. |
-| [التجهيز والتحديث](instructions/SETUP.md) | التثبيت وفحص النظام والتحديث. |
-| [رحلة المونتاج](instructions/EDITING.md) | من مراجعة التسجيل لحد التسليم ووصف المنشور. |
-| [مدير المونتاج والفريق](instructions/PRODUCTION-MANAGER.md) | كيف يوزّع المدير العمل على المساعدين ويراجع نتائجهم ويدمجها في فيديوك. |
-| [نسخ ستايل فيديو](instructions/STYLE-LEARNING.md) | كيف يتعلّم المساعد أسلوب فيديو مرجعي ويطبّقه على فيديوك. |
-| [الستايلات](instructions/STYLES.md) | جدول الستايلات ودليل مستقل لكل ستايل: الشكل والوصفة والمشاهد الخاصة. ولإضافة ستايل جديد: [قائمة التحقق](instructions/STYLE-AUTHORING.md). |
-| [موشن بلا تسجيل](instructions/GRAPHICS.md) | بناء فيديو موشن من نص تكتبه دون تسجيل. |
-| [مكتبة الحركة](instructions/LIBRARY.md) | اختيار الحركة المناسبة لمعنى كل جزء. |
-| [المشاهد الخاصة بفكرتك](instructions/PROJECT-SCENES.md) | مشهد يُكتب خصيصًا لفكرتك ويُعدَّل من المحرر. |
-| [الصوت والمؤثرات](instructions/SOUND.md) | أي مؤثر يُستخدم ومتى وبأي مستوى. |
-| [أصول الشرح](instructions/ASSET-PRODUCTION.md) | تجهيز الصور واللقطات والرسوم والصوت مع سجل مصادرها. |
-| [أداء المتحدث](instructions/PERFORMANCE.md) | إبراز الكلمات المهمة ونافذة المتحدث وضبط توقيت الكلمات. |
-| [دفعات البودكاست](instructions/PODCAST.md) | اختيار المقاطع وتجهيزها وتصديرها بالترتيب. |
-| [الاستكمال والتعديلات](instructions/PRODUCTION.md) | رندر على أجزاء، تعديل الصوت، وتصحيح جزء من الصورة. |
-| [محرر المراجعة](instructions/REVIEW-EDITOR.md) | المعاينة والتعديل اليدوي والحفظ. |
-| [التقنيات والفحوصات](instructions/TECHNIQUES.md) | القدرات اللي في الحزمة وحدودها. |
-| [دليل المساهمة](CONTRIBUTING.md) | تنظيم الملفات وفحوصات التعديل والنشر. |
-| [سجل التحديثات](CHANGELOG.md) | الجديد في كل إصدار. |
-
----
-
-<h2 align="center">صنعه محمد عبده</h2>
-
-<p align="center">
-  <a href="https://store.pyraai.cloud/product/reel-studio/"><img src="docs/images/readme/book.png" alt="احجز جلستك الاستشارية اليوم" width="460"></a>
-  <a href="https://github.com/mohamedabdou-ai/reel-studio"><img src="docs/images/readme/star.png" alt="ضع نجمة للمشروع على GitHub" width="330"></a>
-</p>
-
-<p align="center">
-  <a href="https://www.instagram.com/mohamed.abdou90"><img src="docs/images/readme/follow-instagram.png" alt="تابع صانع الاستوديو على إنستجرام" width="190"></a>
-  <a href="https://www.facebook.com/mohamedabdou.ai.90"><img src="docs/images/readme/follow-facebook.png" alt="تابع صانع الاستوديو على فيسبوك" width="190"></a>
-  <a href="https://www.tiktok.com/@mohamedabdou.ai"><img src="docs/images/readme/follow-tiktok.png" alt="تابع صانع الاستوديو على تيك توك" width="190"></a>
-  <a href="https://www.youtube.com/@mohamedabdou-ai"><img src="docs/images/readme/follow-youtube.png" alt="تابع صانع الاستوديو على يوتيوب" width="190"></a>
-</p>
-
-[احجز جلستك الاستشارية اليوم](https://store.pyraai.cloud/product/reel-studio/) · [رخصة Apache 2.0](LICENSE) · [تراخيص الأدوات الخارجية](NOTICE.md)
-
-</div>
+- **Remotion** is free for individuals, non-profits and companies with up to 3 employees. Larger companies need a [company license](https://www.remotion.dev/license).
+- **FFmpeg** is downloaded during setup as a GPL-3.0 build and is not redistributed here.

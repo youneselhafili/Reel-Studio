@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Younes Studio">
+  <rect width="96" height="96" rx="22" fill="#121214"/>
+  <g transform="translate(16 15)">
+    <path fill="#F4EFE6" d="M6 8h16l8.2 14-8 13.5z"/>
+    <path fill="#FF4D2E" d="M42 8h16L39 40v18H25V37z"/>
+  </g>
+</svg>

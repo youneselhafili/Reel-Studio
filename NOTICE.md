@@ -1,5 +1,15 @@
 # Notices
 
+## Younes Studio
+
+Younes Studio
+Modifications Copyright 2026 Younes El Hafili
+https://github.com/youneselhafili/Reel-Studio
+
+Younes Studio is a modified version of Reel Studio 4.1.2. The changed files are listed in `MODIFICATIONS.md`. It is an independent project, not affiliated with or endorsed by the original author. "Reel Studio" is used here, and in the repository address, only to describe where this work comes from.
+
+The section below is the original notice, kept as the license requires.
+
 ## Reel Studio
 
 Reel Studio
