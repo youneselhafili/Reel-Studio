@@ -120,7 +120,7 @@ function go(index) {
   step = index; showError(''); render(); document.querySelector('#page-title')?.focus(); window.scrollTo({top: 0});
 }
 function identity() {
-  title(existing ? 'أهلًا تاني. ظبّط أسلوبك.' : 'أهلًا بيك في Reel Studio.', 'ظبّط ذوقك مرة واحدة، والمساعد يستخدمه في فيديوهاتك الجاية. تقدر تثبّت كل اختيار أو تسيبه تلقائي حسب المحتوى.');
+  title(existing ? 'أهلًا تاني. ظبّط أسلوبك.' : 'أهلًا بيك في Younes Studio.', 'ظبّط ذوقك مرة واحدة، والمساعد يستخدمه في فيديوهاتك الجاية. تقدر تثبّت كل اختيار أو تسيبه تلقائي حسب المحتوى.');
   const visual = el('div', null, {class: 'intro-visual'});
   const reel = el('div', null, {class: 'mini-reel', 'aria-hidden': 'true'}); for (let i = 0; i < 3; i++) reel.append(el('span'));
   const copy = el('div'); copy.append(el('strong', 'اختياراتك هي نقطة البداية.'), el('p', 'عايز حاجة مختلفة لفيديو واحد؟ قول للمساعد، وإعداداتك الأساسية تفضل زي ما هي.')); visual.append(reel, copy); content.append(visual);

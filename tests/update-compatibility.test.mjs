@@ -54,7 +54,7 @@ test('a 1.8.6 clone updates by fast-forward while preserving profile and project
   const origin = path.join(root, 'origin'), consumer = path.join(root, 'consumer');
   await mkdir(path.join(origin, 'engine'), {recursive: true});
   git(origin, 'init', '-b', 'main');
-  git(origin, 'config', 'user.name', 'Reel Studio Test');
+  git(origin, 'config', 'user.name', 'Younes Studio Test');
   git(origin, 'config', 'user.email', 'noreply@github.com');
   const lock = {schema: 1, edition: '1.8.6', engine: '0.6.0', node: {version: '22.20.0'}};
   await writeFile(path.join(origin, 'versions.lock.json'), JSON.stringify(lock));
@@ -98,7 +98,7 @@ test('an update installs the newest release tag, not unreleased commits on main'
   const origin = path.join(root, 'origin'), consumer = path.join(root, 'consumer');
   await mkdir(path.join(origin, 'engine'), {recursive: true});
   git(origin, 'init', '-b', 'main');
-  git(origin, 'config', 'user.name', 'Reel Studio Test');
+  git(origin, 'config', 'user.name', 'Younes Studio Test');
   git(origin, 'config', 'user.email', 'noreply@github.com');
   const lock = (edition) => JSON.stringify({schema: 1, edition, engine: '1.0.0', node: {version: '22.20.0'}});
   const commit = async (edition, tag) => {
@@ -132,7 +132,7 @@ test('a remote without release tags offers no update and never installs unreleas
   const origin = path.join(root, 'origin'), consumer = path.join(root, 'consumer');
   await mkdir(path.join(origin, 'engine'), {recursive: true});
   git(origin, 'init', '-b', 'main');
-  git(origin, 'config', 'user.name', 'Reel Studio Test');
+  git(origin, 'config', 'user.name', 'Younes Studio Test');
   git(origin, 'config', 'user.email', 'noreply@github.com');
   const lock = (edition) => JSON.stringify({schema: 1, edition, engine: '1.0.0', node: {version: '22.20.0'}});
   await writeFile(path.join(origin, 'engine', 'package-lock.json'), '{"lockfileVersion":3}');
@@ -164,7 +164,7 @@ async function releaseStudio(t, prefix) {
   const origin = path.join(root, 'origin'), consumer = path.join(root, 'consumer');
   await mkdir(path.join(origin, 'engine'), {recursive: true});
   git(origin, 'init', '-b', 'main');
-  git(origin, 'config', 'user.name', 'Reel Studio Test');
+  git(origin, 'config', 'user.name', 'Younes Studio Test');
   git(origin, 'config', 'user.email', 'noreply@github.com');
   git(origin, 'config', 'tag.gpgSign', 'false');
   await writeFile(path.join(origin, 'engine', 'package-lock.json'), '{"lockfileVersion":3}');
@@ -178,7 +178,7 @@ async function releaseStudio(t, prefix) {
   const clone = () => {
     git(root, '-c', 'protocol.file.allow=always', 'clone', '--quiet', pathToFileURL(origin).href, consumer);
     git(consumer, 'config', 'protocol.file.allow', 'always');
-    git(consumer, 'config', 'user.name', 'Reel Studio Test');
+    git(consumer, 'config', 'user.name', 'Younes Studio Test');
     git(consumer, 'config', 'user.email', 'noreply@github.com');
   };
   const state = async () => ({head: git(consumer, 'rev-parse', 'HEAD'), status: git(consumer, 'status', '--porcelain'), lock: await readFile(path.join(consumer, 'versions.lock.json'), 'utf8')});
@@ -301,7 +301,7 @@ test('every reason the update can stop with has an Arabic line in studio.mjs', a
 
 test('a store folder gets one plain line that points to the free GitHub version', async () => {
   const {STORE_FAREWELL} = await import('../scripts/lib/studio-git.mjs');
-  assert.match(STORE_FAREWELL, /https:\/\/github\.com\/mohamedabdou-ai\/reel-studio/);
+  assert.match(STORE_FAREWELL, /https:\/\/github\.com\/youneselhafili\/Reel-Studio/);
   assert.match(STORE_FAREWELL, /«انقل بروفايلي»/);
   assert.doesNotMatch(STORE_FAREWELL, /ZIP|فولدر|عشان|دلوقتي|قول /);
 });

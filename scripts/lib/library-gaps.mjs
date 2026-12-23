@@ -286,7 +286,7 @@ const cell = (value) => String(value ?? '').replace(/\|/g, '\\|').replace(/[\r\n
 /** Human-readable projection of the same evidence and ranking; never a readiness report. */
 export function gapsMarkdown(report) {
   if (!report || !Array.isArray(report.coverage) || !Array.isArray(report.gaps)) throw new TypeError('gapsMarkdown requires a gap report.');
-  const lines = ['# Reel Studio motion coverage and gaps', '', report.methodology.rankingBasis, '',
+  const lines = ['# Younes Studio motion coverage and gaps', '', report.methodology.rankingBasis, '',
     'Declared coverage, technical checks and generated previews do not establish creator approval or actual-motion acceptance.', '',
     '## Existing visual coverage', '', '| Visual job | Source status | Existing qualified keys | Current limit |', '| --- | --- | --- | --- |'];
   for (const job of report.coverage) lines.push(`| ${cell(job.labelEn)} | ${cell(job.status)} | ${cell(job.existingCandidates.map((item) => item.key).join(', ')) || '-'} | ${cell(job.limitations[0])} |`);

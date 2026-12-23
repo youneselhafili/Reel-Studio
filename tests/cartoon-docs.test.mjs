@@ -19,7 +19,7 @@ test('the shared documents name the style and the counts moved', () => {
   assert.match(read('instructions/MOTION-CHOICES.md'), /`cartoon`/);
   assert.match(read('instructions/SETTINGS.md'), /preferences\.character|"character"/);
   assert.match(read('instructions/EDITING.md'), /"cartoon"/);
-  const readme = read('README.md');
+  const readme = read('README.ar.md');
   assert.match(readme, /كارتون/);
   assert.match(readme, /style-cartoon\.jpg/);
   const count = String(STYLE_IDS.length).replace(/\d/g, digit => '٠١٢٣٤٥٦٧٨٩'[digit]);

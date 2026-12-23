@@ -37,7 +37,7 @@ test('the guide contains no personal or third-party material', () => {
 test('settings and README document every font choice and one card per registered style', () => {
   const settings = read('instructions/SETTINGS.md');
   for (const font of FONT_CHOICES) assert.ok(settings.includes(`\`${font}\``), `SETTINGS.md lists ${font}`);
-  const readme = read('README.md');
+  const readme = read('README.ar.md');
   assert.ok(readme.includes('Grid Sans'), 'README lists the Grid Sans font');
   for (const id of STYLE_IDS) {
     assert.ok(readme.includes(`docs/images/style-${id}.jpg`) || readme.includes(`docs/media/style-${id}.gif`), `README card for ${id}`);

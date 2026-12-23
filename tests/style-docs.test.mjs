@@ -21,7 +21,7 @@ function markdownFiles(dir) {
 }
 const instructionFiles = () => markdownFiles('instructions');
 const docFiles = () => [...instructionFiles(), ...markdownFiles('.agents'), ...markdownFiles('.claude'),
-  ...['README.md', 'CONTRIBUTING.md', 'AGENTS.md', 'CLAUDE.md', 'docs/media/README.md'].filter(file => existsSync(path.join(ROOT, file)))];
+  ...['README.md', 'README.ar.md', 'CONTRIBUTING.md', 'AGENTS.md', 'CLAUDE.md', 'docs/media/README.md'].filter(file => existsSync(path.join(ROOT, file)))];
 
 /** Level-2 sections of a guide: [{title, body}]. */
 function sectionsOf(text) {

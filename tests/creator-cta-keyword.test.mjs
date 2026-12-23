@@ -26,7 +26,7 @@ const manifestWithProfile = () => {
   m.source.totalFrames = m.source.fps * 30;
   m.segments = [{fromFrame: 0, toFrame: m.source.fps * 30}];
   m.scenes = [];
-  m.creator = {displayName: 'Reel Studio', handle: HANDLE, ending: {cta: KEYWORD, followCard: true, signOff: null}};
+  m.creator = {displayName: 'Younes Studio', handle: HANDLE, ending: {cta: KEYWORD, followCard: true, signOff: null}};
   return m;
 };
 // The scene the editor adds, then changed by `change(data)`.

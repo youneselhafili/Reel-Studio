@@ -1,10 +1,10 @@
 {
-  "name": "@reel-studio/engine-runtime",
+  "name": "@younes-studio/engine-runtime",
   "version": "1.5.0",
-  "description": "Curated Reel Studio Remotion runtime",
+  "description": "Curated Younes Studio Remotion runtime",
   "repository": {
     "type": "git",
-    "url": "https://github.com/mohamedabdou-ai/reel-studio.git",
+    "url": "https://github.com/youneselhafili/Reel-Studio.git",
     "directory": "engine"
   },
   "license": "Apache-2.0",

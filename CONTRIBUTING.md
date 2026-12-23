@@ -1,4 +1,4 @@
-# Contributing to Reel Studio
+# Contributing to Younes Studio
 
 For installation and normal video editing, start with [README.md](README.md)
 and [AGENTS.md](AGENTS.md). This guide is for changes to the studio itself.
@@ -45,7 +45,7 @@ Enable the local pre-push checks before publishing: `git config --local core.hoo
 
 For documentation changes, check that links, file paths and commands exist.
 The current public checkout is the maintained source for releases. Keep one
-canonical Reel Studio skill under `.agents/skills/reel-studio/` and run
+canonical Younes Studio skill under `.agents/skills/reel-studio/` and run
 `node scripts/sync-assistant-guides.mjs --check` before publishing; generate the
 Claude copy with the same command without `--check`.
 
@@ -75,7 +75,7 @@ An update installs the newest official release tag, never unreleased work on
 1. Set `edition` in `versions.lock.json` before tagging. The update check reads
    the edition from the tagged commit.
 2. The tag is `v<edition>` and annotated, for example
-   `git tag -a v<edition> -m "Reel Studio <edition>"`. Its commit must be
+   `git tag -a v<edition> -m "Younes Studio <edition>"`. Its commit must be
    reachable from `main`. Push it right away: the update check prunes local
    tags that origin does not have, including in this clone.
 3. Never move or delete a published tag. Studios that already installed it

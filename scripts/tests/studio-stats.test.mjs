@@ -490,3 +490,11 @@ test('queued stop events keep a listed reason and drop an unlisted one', async t
   await flushStudioEvents(root, options);
   assert.deepEqual(events.map(row => [row.value.step ?? row.value.event, row.value.reason]), [['installed', undefined], ['models', 'network'], ['browser', undefined]]);
 });
+
+test('without an explicit endpoint nothing is recorded or sent', async t => {
+  const {root, events, options} = await fixture(t);
+  process.env.REEL_STUDIO_STATS = 'on';
+  await recordStudioEvent(root, 'installed', {now: options.now});
+  assert.deepEqual(events, []);
+  await assert.rejects(fs.stat(path.join(root, 'state/studio-stats.json')), {code: 'ENOENT'});
+});

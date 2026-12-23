@@ -283,7 +283,7 @@ export function filterLibraryInventory(inventory, {kind, query = '', limit} = {}
 
 export function inventoryMarkdown(inventory) {
   const cell = (value) => String(value ?? '').replace(/\|/g, '\\|').replace(/[\r\n]/g, ' ');
-  const lines = ['# Reel Studio library inventory', '', inventory.evidence, '',
+  const lines = ['# Younes Studio library inventory', '', inventory.evidence, '',
     'All lifecycle values are `unassessed`. Counts stay separate by layer; same-layer aliases do not add a capability.', '',
     '| Layer | Count |', '| --- | ---: |', ...Object.entries(inventory.countsByLayer).map(([layer, count]) => `| ${layer} | ${count} |`), '',
     '| Key | Kind | Variant of | Source |', '| --- | --- | --- | --- |',

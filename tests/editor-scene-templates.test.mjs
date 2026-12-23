@@ -38,7 +38,7 @@ const kitManifest = (fps = 30) => {
   return m;
 };
 const withEnding = (m, ending, handle) => {
-  m.creator = {displayName: 'Reel Studio', handle, ending: {cta: null, followCard: false, signOff: null, ...ending}};
+  m.creator = {displayName: 'Younes Studio', handle, ending: {cta: null, followCard: false, signOff: null, ...ending}};
   return m;
 };
 const sceneOf = (family, fps, room) => {

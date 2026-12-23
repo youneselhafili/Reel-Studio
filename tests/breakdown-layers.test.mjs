@@ -48,7 +48,7 @@ test('studio-recipe.md is written only with a recipe and is listed on the card',
   assert.equal(renderLayers(b)['studio-recipe.md'], undefined);
   const files = renderLayers(b, {recipe: buildRecipe(b)});
   assert.match(files['studio-recipe.md'], /^# Studio recipe/m);
-  assert.match(files['BREAKDOWN.md'], /\| studio-recipe\.md \| ~\d+ \| how to make it in Reel Studio \(suggestions\) \|/);
+  assert.match(files['BREAKDOWN.md'], /\| studio-recipe\.md \| ~\d+ \| how to make it in Younes Studio \(suggestions\) \|/);
   assert.match(files['BREAKDOWN.md'], /presenterShare: 0\.9/);
   assert.match(files['picture.md'], /\| presenter \| 00:00/);
 });

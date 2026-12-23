@@ -121,7 +121,7 @@ const FILTER_SCRIPT = `
 `;
 
 /** Render a self-contained, read-only gallery. Media URLs must be gallery-relative. */
-export function renderLibraryGallery({items = [], gapReport, title = 'مكتبة الحركة — Reel Studio'} = {}) {
+export function renderLibraryGallery({items = [], gapReport, title = 'مكتبة الحركة — Younes Studio'} = {}) {
   if (!Array.isArray(items)) throw new TypeError('Gallery items must be an array.');
   const normalized = items.map(normalizeItem);
   const available = normalized.filter((item) => item.status === 'rendered').length;
@@ -129,7 +129,7 @@ export function renderLibraryGallery({items = [], gapReport, title = 'مكتبة
   const statusOptions = Object.entries(STATUS).map(([key, status]) => `<option value="${key}">${escape(status.label)}</option>`).join('');
   return `<!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>${escape(title)}</title><style>${CSS}${GUIDE_CSS}</style></head>
-<body><main><header><div class="brand"><span class="brand-mark" aria-hidden="true"></span><span dir="ltr">Reel Studio / Motion Library</span></div>
+<body><main><header><div class="brand"><span class="brand-mark" aria-hidden="true"></span><span dir="ltr">Younes Studio / Motion Library</span></div>
 <div class="hero"><div><h1>${escape(title)}</h1><p class="intro">شوف الحركة، افهم بتعمل إيه، واختار اللي يخدم الفكرة. كل كارت بيبيّن نوع العنصر وحدود المعاينة.</p></div><div class="stats" aria-label="ملخص المكتبة"><div class="stat"><strong>${normalized.length}</strong><span>عنصر في المعرض</span></div><div class="stat"><strong>${available}</strong><span>Preview متاح</span></div></div></div>
 <p class="review-note"><strong>الـ Preview مثال على التنفيذ.</strong> وجوده هنا مش موافقة منك على الشكل النهائي؛ كل فيديو محتاج مراجعتك الإبداعية.</p><nav aria-label="أقسام المعرض" style="display:flex;gap:24px;margin-top:18px"><a href="#library-title">المعاينات</a><a href="#gaps-title">أولويات التوسّع</a></nav></header>
 <div class="layout"><section class="library" aria-labelledby="library-title"><div class="filters"><label for="search">دوّر على حركة<input id="search" type="search" autocomplete="off" placeholder="الاسم بالعربي أو English أو الـ key"></label><label for="layer">نوع العنصر<select id="layer"><option value="all">كل الأنواع</option>${layers.map((layer) => `<option value="${escape(layer)}">${escape(LAYERS[layer] || layer)}</option>`).join('')}</select></label><label for="status">حالة المعاينة<select id="status"><option value="all">كل الحالات</option>${statusOptions}</select></label></div>

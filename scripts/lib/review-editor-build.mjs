@@ -33,12 +33,12 @@ const panelsPlugin = {
   },
 };
 
-export const indexHtml = ({ title = 'Review Editor' } = {}) => `<!doctype html>
+export const indexHtml = ({ title = 'Younes Studio' } = {}) => `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='22' fill='%23121214'/%3E%3Cg transform='translate(16 15)'%3E%3Cpath fill='%23F4EFE6' d='M6 8h16l8.2 14-8 13.5z'/%3E%3Cpath fill='%23FF4D2E' d='M42 8h16L39 40v18H25V37z'/%3E%3C/g%3E%3C/svg%3E">
 <title>${title}</title>
 <link rel="stylesheet" href="/app.css">
 </head>

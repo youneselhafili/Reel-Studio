@@ -1,13 +1,13 @@
 ---
 name: social-captions
-description: Write and check selected Instagram, TikTok and YouTube Shorts publishing copy (publish-copy.json → PUBLISH_PACK.md), including optional Instagram alt text, supplied credits and pinned comments. Use at every Reel Studio delivery, including silent authored graphics, for every podcast clip, and when the creator asks for post descriptions, hashtags, post SEO or revisions. A description is a search card and teaser in the creator's dialect, never a retelling. This does not edit on-screen subtitles; resolve a bare caption request from context.
+description: Write and check selected Instagram, TikTok and YouTube Shorts publishing copy (publish-copy.json → PUBLISH_PACK.md), including optional Instagram alt text, supplied credits and pinned comments. Use at every Younes Studio delivery, including silent authored graphics, for every podcast clip, and when the creator asks for post descriptions, hashtags, post SEO or revisions. A description is a search card and teaser in the creator's dialect, never a retelling. This does not edit on-screen subtitles; resolve a bare caption request from context.
 ---
 
 # Social captions — the post description
 
 This skill is the only guide for the text posted **under** the video (`publish-copy.json` → `PUBLISH_PACK.md`). It never changes the on-screen captions (the spoken words shown on the video, `captionsGrouping` / `captionsPresentation`). Other instructions in this folder only point here for the post description.
 
-**Which captions?** In Reel Studio «الكابشن» usually means the on-screen captions (the Review Editor captions panel, `captionsGrouping`, `captionsPresentation`). This skill is only for the text under the video. If the creator says just «الكابشن» or "caption": timing, words on the video, font, position, size or the editor = on-screen captions, so do not use this skill; posting, hashtags, platforms, search or the text under the video = this skill. If it is still unclear, ask once: «تقصد الكابشن اللي على الفيديو ولا وصف المنشور؟» and run nothing until they answer.
+**Which captions?** In Younes Studio «الكابشن» usually means the on-screen captions (the Review Editor captions panel, `captionsGrouping`, `captionsPresentation`). This skill is only for the text under the video. If the creator says just «الكابشن» or "caption": timing, words on the video, font, position, size or the editor = on-screen captions, so do not use this skill; posting, hashtags, platforms, search or the text under the video = this skill. If it is still unclear, ask once: «تقصد الكابشن اللي على الفيديو ولا وصف المنشور؟» and run nothing until they answer.
 
 The video delivers the content. The description has two other jobs:
 

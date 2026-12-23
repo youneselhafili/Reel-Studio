@@ -121,7 +121,7 @@ test('Markdown exposes limitations, existing candidate limits, confidence and ra
   const report = analyze(await inventory());
   assert.equal(typeof api.gapsMarkdown, 'function');
   const markdown = api.gapsMarkdown(report);
-  assert.match(markdown, /^# Reel Studio motion coverage and gaps/m);
+  assert.match(markdown, /^# Younes Studio motion coverage and gaps/m);
   assert.match(markdown, /subjective/i);
   assert.match(markdown, /scene:route-stops/);
   assert.match(markdown, /not-reviewed/);

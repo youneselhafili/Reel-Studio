@@ -69,7 +69,7 @@ export function renderLayers(b, {recipe = null} = {}) {
   const map = [
     ['timeline.md', 'the order of shots, text and effects'], ['picture.md', 'cuts, transitions, camera, overlays'],
     ['text.md', 'exact words, colours and entrances'], ['sound.md', 'effects, bed and tempo'], ['look.md', 'colour numbers'],
-    ...(files['studio-recipe.md'] ? [['studio-recipe.md', 'how to make it in Reel Studio (suggestions)']] : []),
+    ...(files['studio-recipe.md'] ? [['studio-recipe.md', 'how to make it in Younes Studio (suggestions)']] : []),
   ].map(([file, when]) => `| ${file} | ~${estimateTokens(files[file])} | ${when} |`);
   files['BREAKDOWN.md'] = `${card}\n\n# Breakdown ${b.referenceId}\n\nRead this card first; open a file below only when the question needs it. \`~\` marks items that need confirmation. Full data: \`breakdown.json\` (do not read it whole).\n\n| File | ~Tokens | Read when |\n|---|---|---|\n${map.join('\n')}\n${pending ? `\nNeeds confirmation:\n${pending}\n` : ''}${b.limitations.length ? `\nLimitations: ${b.limitations.join(' ')}\n` : ''}`;
   return files;

@@ -1,4 +1,4 @@
-param([string]$MainRoot = 'D:/Reel Studio', [switch]$CleanupCacheOnly, [string]$ArtifactDirectory)
+param([string]$MainRoot = 'D:/Younes Studio', [switch]$CleanupCacheOnly, [string]$ArtifactDirectory)
 $ErrorActionPreference = 'Stop'
 $laneRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../..'))
 $mainPath = (Get-Item -LiteralPath $MainRoot).FullName.TrimEnd('\','/')

@@ -24,7 +24,7 @@ const tagged = (message, reason) => Object.assign(new Error(message), {reason});
 
 // The pinned browser, FFmpeg and transcription tool are Windows programs, so setup elsewhere could never finish.
 export const platformProblem = (platform = process.platform) => platform === 'win32' ? null
-  : 'Reel Studio بيشتغل على ويندوز 64-bit بس، والجهاز ده مش ويندوز. مفيش حاجة اتنزّلت.';
+  : 'Younes Studio بيشتغل على ويندوز 64-bit بس، والجهاز ده مش ويندوز. مفيش حاجة اتنزّلت.';
 
 
 

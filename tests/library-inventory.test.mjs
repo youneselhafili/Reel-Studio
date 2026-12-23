@@ -211,7 +211,7 @@ test('CLI exposes inventory, kind filtering, Arabic search and qualified lookup 
 test('Markdown describes evidence limits and unknown queries do not invent a matching item', () => {
   const rendered = cli('inventory', '--format', 'markdown');
   assert.equal(rendered.status, 0, rendered.stderr);
-  assert.match(rendered.stdout, /^# Reel Studio library inventory/m);
+  assert.match(rendered.stdout, /^# Younes Studio library inventory/m);
   assert.match(rendered.stdout, /unassessed/);
   assert.match(rendered.stdout, /scene:data-story/);
   const empty = cli('search', '--query', 'no-such-capability-xyz');

@@ -1,4 +1,4 @@
-# Reel Studio — instructions for the assistant
+# Younes Studio — instructions for the assistant
 
 This is a local Windows 64-bit studio and the user's workspace. Run commands and edit project data yourself; the user makes creative decisions, not terminal or JSON edits. Speak concise Egyptian Arabic unless asked otherwise. Keep code and notes English UTF-8 without a BOM; visible text may follow the creator's language.
 

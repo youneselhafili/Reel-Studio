@@ -1,9 +1,9 @@
 ---
 name: reel-studio
-description: Use when working in a Reel Studio folder on setup, preferences, a named recording, reference styles, asset production, project scenes, motion graphics without a recording, podcast clips, revisions, previews, review or delivery.
+description: Use when working in a Younes Studio folder on setup, preferences, a named recording, reference styles, asset production, project scenes, motion graphics without a recording, podcast clips, revisions, previews, review or delivery.
 ---
 
-# Reel Studio
+# Younes Studio
 
 Make the idea visible through the edit. A style provides visual grammar; each message determines its action, timing and layout. Run commands from the studio root, three levels above this file. This is the canonical skill; generate its Claude copy with `node scripts/sync-assistant-guides.mjs`.
 

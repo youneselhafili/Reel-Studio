@@ -4,7 +4,7 @@
 // when known, `reason` (one of SETUP_FAILURE_REASONS); a finished video adds `style` (a style id, or "other"); never names,
 // handles, media, files, paths or error text. The key that stops one
 // finished file from counting twice is a local hash kept in state/studio-stats.json and is never sent.
-// README (privacy) and the thank-you line at the end of setup tell the user. Network or local-state failures never affect the studio.
+// Network or local-state failures never affect the studio.
 // REEL_STUDIO_STATS accepts off, 0, false or no (trimmed, case-insensitive) to disable recording and sending completely.
 // QA installs (verify-clean-install) set it to off so they are not counted.
 import {createHash, randomUUID} from 'node:crypto';
@@ -13,7 +13,8 @@ import path from 'node:path';
 import {STEP_IDS} from './studio-state.mjs';
 import {SETUP_FAILURE_REASONS} from './setup-failure.mjs';
 
-const ENDPOINT = 'https://store.pyraai.cloud/wp-json/reel-studio-stats/v1/events';
+// Modified by Younes El Hafili, 2026-12-23: Younes Studio collects no usage statistics. With no endpoint nothing is recorded or sent.
+const ENDPOINT = null;
 const MAX_AGE = 30 * 86400000;
 const MAX_DELIVERED = 1000;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
@@ -23,7 +24,7 @@ const BASE_KEYS = ['schema', 'installationId', 'event', 'version', 'occurredAt']
 // The detail keys each event may carry: the first is required, `reason` is optional.
 const DETAIL_KEYS = {installed: [], studio_used: [], setup_failed: ['step', 'reason'], reel_delivered: ['style']};
 const OPTIONAL = new Set(['reason']);
-const enabled = options => !['off', '0', 'false', 'no'].includes(process.env.REEL_STUDIO_STATS?.trim().toLowerCase()) && (options.endpoint || !(process.env.CI || process.env.NODE_TEST_CONTEXT));
+const enabled = options => !['off', '0', 'false', 'no'].includes(process.env.REEL_STUDIO_STATS?.trim().toLowerCase()) && Boolean(options.endpoint ?? ENDPOINT);
 const nowOf = options => options.now ? options.now() : new Date();
 const keyOf = event => `${event.event}:${event.version}:${event.occurredAt}:${event.step ?? event.style ?? ''}`;
 const fileOf = root => path.join(root, 'state/studio-stats.json');

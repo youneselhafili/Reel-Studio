@@ -6,7 +6,7 @@ const GIT_ENV = {...process.env, GIT_TERMINAL_PROMPT: '0', GCM_INTERACTIVE: 'nev
 
 export const STORE_MARKER = 'STORE-EDITION.json';
 // The paid store edition is discontinued; its folders get one line pointing to the free GitHub version.
-export const STORE_FAREWELL = 'نسخة المتجر لم تعد تُحدَّث، لأن Reel Studio أصبح مجانيًا. ثبّت النسخة المجانية في مجلد جديد من https://github.com/mohamedabdou-ai/reel-studio ثم قل للمساعد «انقل بروفايلي». تبقى مشاريعك القديمة في مجلدها.';
+export const STORE_FAREWELL = 'نسخة المتجر القديمة لم تعد تُحدَّث. ثبّت Younes Studio المجاني في مجلد جديد من https://github.com/youneselhafili/Reel-Studio ثم قل للمساعد «انقل بروفايلي». تبقى مشاريعك القديمة في مجلدها.';
 export const isStoreEdition = (root) => existsSync(path.join(root, STORE_MARKER));
 
 export function resolveGit(root) {

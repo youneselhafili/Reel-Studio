@@ -22,7 +22,7 @@ export const Practice:React.FC=()=>{
   return <AbsoluteFill style={{background:'#07162f',fontFamily:'Arial, sans-serif',overflow:'hidden'}}>
     <div style={{position:'absolute',inset:0}}><ImageScaleFocus sourceWidth={720} sourceHeight={720} viewportWidth={360} viewportHeight={640} focusX={.5} focusY={.42} startScale={1.35} endScale={.72} progress={imageProgress} fit="cover"><Card/></ImageScaleFocus></div>
     {frame>=30?<><div style={{position:'absolute',left:0,right:0,top:0,height:curtain.geometry.windowTop,overflow:'hidden',opacity:curtain.upperOpacity,background:'#07162f'}}>
-      <div style={{padding:'70px 30px',color:'white'}}><div style={{fontSize:13,letterSpacing:2.2,color:'#3be0ca',fontWeight:700}}>REEL STUDIO</div><div style={{fontSize:38,lineHeight:1.08,fontWeight:800,marginTop:14}}>One move.<br/>Clear meaning.</div></div>
+      <div style={{padding:'70px 30px',color:'white'}}><div style={{fontSize:13,letterSpacing:2.2,color:'#3be0ca',fontWeight:700}}>YOUNES STUDIO</div><div style={{fontSize:38,lineHeight:1.08,fontWeight:800,marginTop:14}}>One move.<br/>Clear meaning.</div></div>
     </div>
     <div style={{position:'absolute',left:0,right:0,top:curtain.geometry.windowTop,height:curtain.geometry.windowHeight,overflow:'hidden',background:'linear-gradient(160deg,#153f77,#07162f)'}}>
       <div style={{position:'absolute',left:64,right:64,top:62,height:190,borderRadius:96,background:'#dceaff',opacity:.95}}/>

@@ -65,7 +65,7 @@ Shared scene families keep their data schemas. Register a style's drawing compon
 ## 8. Guide and documents
 
 - [ ] Create `instructions/styles/<id>.md` from the template below, then run `node scripts/style-docs.mjs` to regenerate the table in [STYLES.md](STYLES.md).
-- [ ] Add the style's still image `docs/images/style-<id>.jpg` and its card to the README gallery, and update any README count that names the number of styles.
+- [ ] Add the style's still image `docs/images/style-<id>.jpg` and its card to the README.md and README.ar.md galleries, and update any README count that names the number of styles.
 - [ ] Do not write the number of styles into any instruction guide. The generated table is the only list.
 
 ```markdown

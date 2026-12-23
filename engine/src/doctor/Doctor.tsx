@@ -17,7 +17,7 @@ export type DoctorProps = SafeProps & {
 };
 
 export const doctorDefaults: DoctorProps = {
-  name: 'Reel Studio',
+  name: 'Younes Studio',
   handle: null,
   followCard: false,
   cta: null,
