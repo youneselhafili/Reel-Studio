@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "sampleRate": 48000,
+  "provenance": "Original deterministic synthesis through scripts/sfx.mjs. No downloads, external recordings, paid generation or cloned voices. Recipe placements are optional editing controls; approved Style DNA and review gates still decide their use.",
+  "sounds": [
+    { "id": "whoosh", "use": "A deliberate scene transition; leave room for speech. Legacy: only the -sweep recipes and old hits files use it; a style palette never does.", "defaultDuration": 0.38 },
+    { "id": "whooshSoft", "use": "A quiet short join or small overlay arrival. Legacy: only the -sweep recipes and old hits files use it; a style palette never does.", "defaultDuration": 0.24 },
+    { "id": "impact", "use": "A weighted landing on an important visual reveal.", "defaultDuration": 0.5 },
+    { "id": "pop", "use": "A compact interface element or label arrival.", "defaultDuration": 0.11 },
+    { "id": "click", "use": "A button action or precise mechanical cut.", "defaultDuration": 0.055 },
+    { "id": "riser", "use": "Anticipation immediately before a reveal.", "defaultDuration": 0.8 },
+    { "id": "swipe", "use": "A line, highlight or strike-through moving across the frame. Legacy: only the -sweep recipes and old hits files use it; a style palette never does.", "defaultDuration": 0.26 },
+    { "id": "paper", "use": "An editorial card or genuine paper/collage element.", "defaultDuration": 0.3 },
+    { "id": "chime", "use": "A confirmation event before the spoken sign-off.", "defaultDuration": 0.7 },
+    { "id": "tick", "use": "A brief counter increment or small emphasis.", "defaultDuration": 0.03 },
+    { "id": "keyTap", "use": "One keyboard key inside a typing burst; vary seed and fc per key.", "defaultDuration": 0.045 },
+    { "id": "mouseClick", "use": "A mouse press and release for an on-screen cursor click.", "defaultDuration": 0.06 },
+    { "id": "whooshShort", "use": "A short directional air sweep: f0 below f1 rises, f0 above f1 falls. Legacy: only the -sweep recipes and old hits files use it; a style palette never does.", "defaultDuration": 0.2 },
+    { "id": "subBoom", "use": "A mono low boom for the first frame of a Grid Glide edit. No options.", "defaultDuration": 0.62 },
+    { "id": "subThump", "use": "A stereo low impact with a 0.27 s swell before its reference frame, for scene changes. No options.", "defaultDuration": 1.25 },
+    { "id": "subThud", "use": "A short stereo low landing, about 10 dB under subThump. No options.", "defaultDuration": 0.75 },
+    { "id": "subSwellHit", "use": "A stereo rising swell that stops abruptly at 0.31 s, for a climax. No options.", "defaultDuration": 0.34 },
+    { "id": "uiClick", "use": "A mono damped interface tick that rings 29 ms into the file. No options.", "defaultDuration": 0.06 },
+    { "id": "airRise", "use": "Soft wind pulled toward the camera that stops abruptly as the next world arrives. Stereo; options dur, seed, lo and hi (the sweep in Hz).", "defaultDuration": 0.9 },
+    { "id": "airPass", "use": "A soft stereo fly-by of air that peaks a little after its middle. Options dur, seed, lo and hi (the sweep in Hz).", "defaultDuration": 0.9 }
+  ],
+  "recipes": [
+    {
+      "id": "soft-transition", "name": "Soft transition", "use": "A soft low landing for a short join, on the frame the move settles. No air: a sweep is placed only through soft-transition-sweep on the creator's explicit request.", "duration": 0.4,
+      "hits": [{ "t": 0, "sound": "impact", "gain": 0.16, "pan": -0.06, "opts": { "seed": 123, "dur": 0.38, "f0": 92, "f1": 44 } }]
+    },
+    {
+      "id": "paper-reveal", "name": "Paper reveal", "use": "Paper arrival with a restrained low landing for an approved editorial card.", "duration": 0.85,
+      "hits": [
+        { "t": 0, "sound": "paper", "gain": 0.27, "pan": -0.16, "opts": { "seed": 183, "dur": 0.3 } },
+        { "t": 0.16, "sound": "impact", "gain": 0.13, "pan": 0.08, "opts": { "seed": 131, "dur": 0.45, "f0": 100, "f1": 48 } }
+      ]
+    },
+    {
+      "id": "ui-confirmation", "name": "Interface confirmation", "use": "A button press followed by a quiet positive confirmation; keep it before the final spoken signature.", "duration": 0.9,
+      "hits": [
+        { "t": 0, "sound": "click", "gain": 0.24, "pan": -0.06, "opts": { "seed": 253 } },
+        { "t": 0.08, "sound": "chime", "gain": 0.2, "pan": 0.12, "opts": { "dur": 0.65 } }
+      ]
+    },
+    {
+      "id": "counter-accent", "name": "Counter accent", "use": "Three sparse counter steps followed by a light landing.", "duration": 0.7,
+      "hits": [
+        { "t": 0, "sound": "tick", "gain": 0.16, "pan": -0.1, "opts": { "seed": 301 } },
+        { "t": 0.12, "sound": "tick", "gain": 0.18, "pan": 0, "opts": { "seed": 302 } },
+        { "t": 0.24, "sound": "tick", "gain": 0.2, "pan": 0.1, "opts": { "seed": 303 } },
+        { "t": 0.37, "sound": "pop", "gain": 0.16, "pan": 0, "opts": { "freq": 640 } }
+      ]
+    },
+    {
+      "id": "highlight-swipe", "name": "Highlight tap", "use": "A small pop as a drawn highlight or an underline settles. The id is kept for old manifests; there is no swipe in it.", "duration": 0.14,
+      "hits": [{ "t": 0, "sound": "pop", "gain": 0.22, "pan": 0.08, "opts": { "freq": 700, "dur": 0.1 } }]
+    },
+    {
+      "id": "restrained-reveal", "name": "Restrained reveal", "use": "A short rise ending on a soft impact for an approved reveal beat.", "duration": 1.1,
+      "hits": [
+        { "t": 0, "sound": "riser", "gain": 0.15, "pan": -0.08, "opts": { "seed": 567, "dur": 0.45 } },
+        { "t": 0.44, "sound": "impact", "gain": 0.18, "pan": 0.05, "opts": { "seed": 531, "dur": 0.5, "f0": 115, "f1": 45 } }
+      ]
+    },
+    {
+      "id": "typing-burst", "name": "Typing burst", "use": "Seven uneven key presses for text being typed into a prompt box, search bar or comment field; the last key lands heavier like Enter.", "duration": 0.6,
+      "hits": [
+        { "t": 0, "sound": "keyTap", "gain": 0.2, "pan": -0.06, "opts": { "seed": 701, "fc": 3900 } },
+        { "t": 0.07, "sound": "keyTap", "gain": 0.17, "pan": 0.04, "opts": { "seed": 702, "fc": 3500 } },
+        { "t": 0.15, "sound": "keyTap", "gain": 0.19, "pan": -0.02, "opts": { "seed": 703, "fc": 4200 } },
+        { "t": 0.21, "sound": "keyTap", "gain": 0.16, "pan": 0.06, "opts": { "seed": 704, "fc": 3700 } },
+        { "t": 0.3, "sound": "keyTap", "gain": 0.2, "pan": -0.04, "opts": { "seed": 705, "fc": 4000 } },
+        { "t": 0.38, "sound": "keyTap", "gain": 0.18, "pan": 0.02, "opts": { "seed": 706, "fc": 3600 } },
+        { "t": 0.47, "sound": "keyTap", "gain": 0.22, "pan": 0, "opts": { "seed": 707, "fc": 3300, "dur": 0.06 } }
+      ]
+    },
+    {
+      "id": "cursor-click", "name": "Cursor click", "use": "One mouse click for an on-screen cursor pressing a real product button.", "duration": 0.2,
+      "hits": [{ "t": 0, "sound": "mouseClick", "gain": 0.3, "pan": 0.04, "opts": { "seed": 811 } }]
+    },
+    {
+      "id": "directional-whoosh", "name": "Push landing", "use": "A push, slide or pan: a soft low landing as the move settles. The id is kept for old manifests; there is no sweep in it.", "duration": 0.3,
+      "hits": [{ "t": 0, "sound": "impact", "gain": 0.15, "pan": -0.08, "opts": { "seed": 907, "dur": 0.3, "f0": 100, "f1": 48 } }]
+    },
+    {
+      "id": "count-tick", "name": "Count tick", "use": "Six accelerating ticks and a light landing under a rolling number.", "duration": 0.5,
+      "hits": [
+        { "t": 0, "sound": "tick", "gain": 0.12, "pan": -0.08, "opts": { "seed": 1001 } },
+        { "t": 0.08, "sound": "tick", "gain": 0.13, "pan": 0.08, "opts": { "seed": 1002 } },
+        { "t": 0.15, "sound": "tick", "gain": 0.14, "pan": -0.06, "opts": { "seed": 1003 } },
+        { "t": 0.21, "sound": "tick", "gain": 0.15, "pan": 0.06, "opts": { "seed": 1004 } },
+        { "t": 0.26, "sound": "tick", "gain": 0.16, "pan": -0.04, "opts": { "seed": 1005 } },
+        { "t": 0.3, "sound": "tick", "gain": 0.17, "pan": 0.04, "opts": { "seed": 1006 } },
+        { "t": 0.36, "sound": "pop", "gain": 0.15, "pan": 0, "opts": { "freq": 880, "dur": 0.09 } }
+      ]
+    },
+    {
+      "id": "chapter-shift", "name": "Chapter shift", "use": "A new section or chapter: one soft low landing on the cue frame. No sweep.", "duration": 0.4,
+      "hits": [{ "t": 0, "sound": "impact", "gain": 0.13, "pan": -0.04, "opts": { "seed": 1131, "dur": 0.4, "f0": 110, "f1": 46 } }]
+    },
+    {
+      "id": "sub-boom", "name": "Sub boom", "use": "Opening hit for the first frame of an edit that starts on a Grid Glide scene. Mono and the heaviest of the five low hits; its hit gain is 0.5 so it does not set the stem level alone.", "duration": 0.62,
+      "hits": [{ "t": 0, "sound": "subBoom", "gain": 0.5, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "sub-thump", "name": "Sub thump", "use": "A scene change: a low impact with a 0.27 s swell before the cut and a body that lands just after it, so the palette starts it 0.27 s before the cut frame. Stereo.", "duration": 1.25,
+      "hits": [{ "t": 0, "sound": "subThump", "gain": 1, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "sub-thud", "name": "Sub thud", "use": "A short soft landing for a motion-matched cut or an object that lands; the 0.13 s lead-in plays before the landing frame. Stereo, about 10 dB under sub-thump.", "duration": 0.75,
+      "hits": [{ "t": 0, "sound": "subThud", "gain": 1, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "sub-swell-hit", "name": "Sub swell hit", "use": "A rising swell that stops abruptly at 0.31 s, for a climax or a blur dip; start it 0.2 s before the climax frame so the peak lands on it. Stereo.", "duration": 0.34,
+      "hits": [{ "t": 0, "sound": "subSwellHit", "gain": 1, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "ui-click", "name": "Interface click", "use": "One damped interface tick for a pill: a chapter's tool or the follow card. The ring starts 29 ms into the file, so place the recipe on the cue frame and the click lands about one frame later. Mono.", "duration": 0.2,
+      "hits": [{ "t": 0, "sound": "uiClick", "gain": 1, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "air-rise", "name": "Air rise", "use": "Wind pulled toward the camera for a button that swallows the screen or a circle that opens the next world, with a soft landing under its end; the world arrives 0.85 s in, so start it 0.85 s before the arrival frame. Stereo.", "duration": 1.5,
+      "hits": [
+        { "t": 0, "sound": "airRise", "gain": 0.5, "pan": 0, "opts": { "dur": 0.9, "seed": 11, "lo": 220, "hi": 3200 } },
+        { "t": 0.72, "sound": "subThud", "gain": 0.7, "pan": 0, "opts": {} }
+      ]
+    },
+    {
+      "id": "air-pass", "name": "Air pass", "use": "A soft stereo pass of air for a shape that morphs into another or a screen that swipes; it peaks about 0.55 s in, so the 0.5 s lead-in lands the peak on the middle of the move.", "duration": 0.9,
+      "hits": [{ "t": 0, "sound": "airPass", "gain": 0.5, "pan": 0, "opts": { "dur": 0.9, "seed": 21, "lo": 260, "hi": 2400 } }]
+    },
+    {
+      "id": "soft-pop", "name": "Soft pop", "use": "A tiny pop for a badge, a finished job or a chip that appears.", "duration": 0.14,
+      "hits": [{ "t": 0, "sound": "pop", "gain": 0.3, "pan": 0, "opts": { "freq": 880, "dur": 0.12 } }]
+    },
+    {
+      "id": "soft-transition-sweep", "name": "Soft transition (sweep)", "use": "The earlier air sweep of soft-transition. Only for a creator who asks for sweeps explicitly (\"sweeps\": true); a style palette never names it.", "duration": 0.4,
+      "hits": [{ "t": 0, "sound": "whooshSoft", "gain": 0.34, "pan": -0.12, "opts": { "seed": 123 } }]
+    },
+    {
+      "id": "directional-whoosh-sweep", "name": "Directional whoosh (sweep)", "use": "The earlier rising sweep of directional-whoosh; its peak is 0.077 s after the start. Only on the creator's explicit request; a style palette never names it.", "duration": 0.3,
+      "hits": [{ "t": 0, "sound": "whooshShort", "gain": 0.3, "pan": -0.18, "opts": { "seed": 907, "dur": 0.22, "f0": 700, "f1": 4600 } }]
+    },
+    {
+      "id": "chapter-shift-sweep", "name": "Chapter shift (sweep)", "use": "The earlier falling sweep and landing of chapter-shift; the sweep peaks 0.105 s after the start. Only on the creator's explicit request; a style palette never names it.", "duration": 0.7,
+      "hits": [
+        { "t": 0, "sound": "whooshShort", "gain": 0.28, "pan": 0.14, "opts": { "seed": 1103, "dur": 0.3, "f0": 3800, "f1": 600 } },
+        { "t": 0.2, "sound": "impact", "gain": 0.13, "pan": -0.04, "opts": { "seed": 1131, "dur": 0.4, "f0": 110, "f1": 46 } }
+      ]
+    },
+    {
+      "id": "highlight-swipe-sweep", "name": "Highlight swipe (sweep)", "use": "The earlier swipe of highlight-swipe. Only on the creator's explicit request; a style palette never names it.", "duration": 0.4,
+      "hits": [{ "t": 0, "sound": "swipe", "gain": 0.22, "pan": 0.08, "opts": { "seed": 471, "dur": 0.26 } }]
+    },
+    {
+      "id": "cartoon-flip", "name": "Cartoon flip", "use": "A soft pass of air when a cartoon ground flips through the circle reveal; its peak sits about 0.2 s after the start. Not a sweep voice, so a style palette may name it.", "duration": 0.4,
+      "hits": [{ "t": 0, "sound": "airPass", "gain": 0.1, "pan": 0, "opts": { "dur": 0.36, "seed": 300, "lo": 600, "hi": 3200 } }]
+    },
+    {
+      "id": "cartoon-stamp", "name": "Cartoon stamp", "use": "One weighted impact when a black stamp lands, a block is crossed out or a layer drops in the cartoon style.", "duration": 0.5,
+      "hits": [{ "t": 0, "sound": "impact", "gain": 0.18, "pan": 0, "opts": { "seed": 701 } }]
+    },
+    {
+      "id": "cc0-click-minimal", "name": "CC0 click minimal", "use": "One dry damped press: a screenshot, a capture, a pressed button.", "duration": 0.16,
+      "hits": [{ "t": 0, "sound": "sample:click-minimal", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-click-mechanical", "name": "CC0 click mechanical", "use": "A firmer mechanical press for a real product button.", "duration": 0.18,
+      "hits": [{ "t": 0, "sound": "sample:click-mechanical", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-click-snap", "name": "CC0 click snap", "use": "A short soft snap when something locks into place.", "duration": 0.2,
+      "hits": [{ "t": 0, "sound": "sample:click-snap", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-click-tiny", "name": "CC0 click tiny", "use": "A very short tick-like click (about 20 ms); stack it under a bigger sound or use it alone at low gain.", "duration": 0.03,
+      "hits": [{ "t": 0, "sound": "sample:click-tiny", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-click-metal", "name": "CC0 click metal", "use": "A small metal latch click for a capture or a confirmed selection.", "duration": 0.46,
+      "hits": [{ "t": 0, "sound": "sample:click-metal", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-pop-minimal", "name": "CC0 pop minimal", "use": "A small pop for a badge, chip or sticker that appears.", "duration": 0.35,
+      "hits": [{ "t": 0, "sound": "sample:pop-minimal", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-pop-rubber", "name": "CC0 pop rubber", "use": "A rounder pop for a card or highlight that appears.", "duration": 0.32,
+      "hits": [{ "t": 0, "sound": "sample:pop-rubber", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-pop-organic", "name": "CC0 pop organic", "use": "A warmer pop for a hand-made element (paper, tape, sticker).", "duration": 0.31,
+      "hits": [{ "t": 0, "sound": "sample:pop-organic", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-pop-zen", "name": "CC0 pop zen", "use": "A light pop with a soft tail for a calm reveal.", "duration": 0.28,
+      "hits": [{ "t": 0, "sound": "sample:pop-zen", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-pop-select", "name": "CC0 pop select", "use": "A tiny pop (about 60 ms) for a chip or a list item that appears.", "duration": 0.07,
+      "hits": [{ "t": 0, "sound": "sample:pop-select", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-chime-minimal", "name": "CC0 chime minimal", "use": "A short chime after a click: done, confirmed, installed.", "duration": 0.6,
+      "hits": [{ "t": 0, "sound": "sample:chime-minimal", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-chime-zen", "name": "CC0 chime zen", "use": "A softer chime for a calm result.", "duration": 0.59,
+      "hits": [{ "t": 0, "sound": "sample:chime-zen", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-chime-bright", "name": "CC0 chime bright", "use": "A short bright confirmation (about 0.3 s).", "duration": 0.31,
+      "hits": [{ "t": 0, "sound": "sample:chime-bright", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-chime-soft", "name": "CC0 chime soft", "use": "A short soft confirmation (about 0.3 s).", "duration": 0.34,
+      "hits": [{ "t": 0, "sound": "sample:chime-soft", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-tick-minimal", "name": "CC0 tick minimal", "use": "One step of a counter or a progress bar.", "duration": 0.22,
+      "hits": [{ "t": 0, "sound": "sample:tick-minimal", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-tick-1", "name": "CC0 tick 1", "use": "A short counter tick.", "duration": 0.06,
+      "hits": [{ "t": 0, "sound": "sample:tick-1", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-tick-2", "name": "CC0 tick 2", "use": "A shorter, higher counter tick; alternate with tick-1.", "duration": 0.04,
+      "hits": [{ "t": 0, "sound": "sample:tick-2", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-tick-3", "name": "CC0 tick 3", "use": "A third counter tick for variation.", "duration": 0.07,
+      "hits": [{ "t": 0, "sound": "sample:tick-3", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-type-minimal", "name": "CC0 type minimal", "use": "One key tap; vary the pick and the gain for a short uneven burst.", "duration": 0.1,
+      "hits": [{ "t": 0, "sound": "sample:type-minimal", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-type-mechanical", "name": "CC0 type mechanical", "use": "A firmer key tap for a code or terminal line.", "duration": 0.1,
+      "hits": [{ "t": 0, "sound": "sample:type-mechanical", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-type-organic", "name": "CC0 type organic", "use": "A softer key tap for a chat or search box.", "duration": 0.12,
+      "hits": [{ "t": 0, "sound": "sample:type-organic", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-reject-dull", "name": "CC0 reject dull", "use": "A wrong answer or a rejected option: one short dull click at a low gain.", "duration": 0.27,
+      "hits": [{ "t": 0, "sound": "sample:reject-dull", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-landing-cinematic", "name": "CC0 landing cinematic", "use": "A soft low landing for a stamp or a heavy card (about 0.6 s).", "duration": 0.6,
+      "hits": [{ "t": 0, "sound": "sample:landing-cinematic", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-landing-soft-heavy", "name": "CC0 landing soft heavy", "use": "A soft heavy thud: a weighted landing or a chapter change.", "duration": 0.54,
+      "hits": [{ "t": 0, "sound": "sample:landing-soft-heavy", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-landing-soft-medium", "name": "CC0 landing soft medium", "use": "A lighter soft thud for a card that settles.", "duration": 0.13,
+      "hits": [{ "t": 0, "sound": "sample:landing-soft-medium", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-landing-wood", "name": "CC0 landing wood", "use": "A dry wooden thud for a stamp or a block that drops.", "duration": 0.32,
+      "hits": [{ "t": 0, "sound": "sample:landing-wood", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-landing-plank", "name": "CC0 landing plank", "use": "A hollow plank knock for a board or a panel that lands.", "duration": 0.79,
+      "hits": [{ "t": 0, "sound": "sample:landing-plank", "gain": 0.3, "pan": 0, "opts": {} }]
+    },
+    {
+      "id": "cc0-paper-flip", "name": "CC0 paper flip", "use": "A single page turn for the Arabic page-turn move. Paper foley, not a sweep; drop it if you treat page turns as sweeps.", "duration": 0.23,
+      "hits": [{ "t": 0, "sound": "sample:paper-flip", "gain": 0.3, "pan": 0, "opts": {} }]
+    }
+  ]
+}
