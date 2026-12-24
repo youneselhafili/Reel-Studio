@@ -4,6 +4,10 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {bundleEngine, setSsrFrame} from './helpers/engine-bundle.mjs';
 import {ARABIC_SCENES} from './fixtures/arabic-scenes.mjs';
+import {existsSync} from 'node:fs';
+
+// The v4-pilot reference source lives under the gitignored docs/superpowers tree; present only in a maintainer checkout.
+if (existsSync(new URL('../docs/superpowers/specs/assets/v4-pilots/paper-collage/design.tsx', import.meta.url))) {
 
 const pilotPath = 'docs/superpowers/specs/assets/v4-pilots/paper-collage/';
 let pilotSource = (await readFile(pilotPath + 'design.tsx', 'utf8')).replace(/\r\n/g,'\n');
@@ -272,3 +276,7 @@ test('all current Arabic family fixtures and checklist extremes remain renderabl
     for(const frame of frames){setSsrFrame(frame);assert.doesNotMatch(api.render(api.editSceneSchema.parse(scene),1),/NaN|Infinity/);}
   }
 });
+
+} else {
+  test('paper-collage pilot design parity (requires private docs/superpowers v4-pilot source)', {skip: true}, () => {});
+}

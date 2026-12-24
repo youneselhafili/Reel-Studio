@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, existsSync} from 'node:fs';
 import {bundleEngine,setSsrFrame} from './helpers/engine-bundle.mjs';
 import {compileEdit} from '../engine/src/prepared-edit/timeline.ts';
 import {footageFrameState} from '../engine/src/prepared-edit/footage.ts';
@@ -45,9 +45,11 @@ function tree(html){
 }
 const ancestors=node=>{const rows=[];for(let p=node.parent;p?.parent;p=p.parent)rows.push(p);return rows;};
 const readProps=style=>JSON.parse(readFileSync(new URL(`../Projects/v4-style-check/${style}.props.json`,import.meta.url),'utf8'));
+// The v4-style-check props live under the gitignored Projects/ tree; present only in a maintainer checkout.
+const propsSkip=existsSync(new URL('../Projects/v4-style-check/kinetic-paper.props.json',import.meta.url))?false:'requires local Projects/v4-style-check fixtures';
 
 for(const [kind,style] of [['ink-slab','kinetic-paper'],['lens-zoom','liquid-glass'],['magazine-flip','magazine-interview']]){
- for(const layout of kind==='magazine-flip'?['split']:['presenter','split'])test(`${kind}: ${layout} into takeover retains the single plate, outgoing geometry and uncovered picture`,()=>{
+ for(const layout of kind==='magazine-flip'?['split']:['presenter','split'])test(`${kind}: ${layout} into takeover retains the single plate, outgoing geometry and uncovered picture`,{skip:propsSkip},()=>{
   const props=readProps(style),edit=props.edit;
   const index=layout==='presenter'?1:3,cut=edit.scenes[index].fromFrame,duration=14;
   edit.transitions=[{kind,atFrame:cut,durationInFrames:duration}];
@@ -112,7 +114,7 @@ for(const [kind,style] of [['ink-slab','kinetic-paper'],['lens-zoom','liquid-gla
  });
 }
 
-test('drawing handovers keep the plate camera clock moving across the nominal cut',()=>{
+test('drawing handovers keep the plate camera clock moving across the nominal cut',{skip:propsSkip},()=>{
  const props=readProps('kinetic-paper');
  props.edit.camera=[{atFrame:0,scale:1,focusX:.5,focusY:.5},{atFrame:200,scale:1.25,focusX:.4,focusY:.5}];
  for(const frame of [120,123,126]){
@@ -201,7 +203,7 @@ test('a layout transition cannot fade or duplicate the spoken line',()=>{
  }
 });
 
-test('short, long and odd drawing durations release outgoing geometry on the actual effect end',()=>{
+test('short, long and odd drawing durations release outgoing geometry on the actual effect end',{skip:propsSkip},()=>{
  for(const [kind,style] of [['ink-slab','kinetic-paper'],['lens-zoom','liquid-glass'],['magazine-flip','magazine-interview']])for(const durationInFrames of [8,15,24]){
   const props=readProps(style),cut=366;
   props.edit.transitions=[{kind,atFrame:cut,durationInFrames}];
@@ -211,7 +213,7 @@ test('short, long and odd drawing durations release outgoing geometry on the act
  }
 });
 
-test('with no look, settled captions and later overlays remain above isolated scene z-indices',()=>{
+test('with no look, settled captions and later overlays remain above isolated scene z-indices',{skip:propsSkip},()=>{
  const props=readProps('kinetic-paper');delete props.edit.look;
  props.edit.transitions.push({kind:'whiteout',atFrame:180,durationInFrames:14});
  for(const frame of [120,127,134,180]){

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, existsSync} from 'node:fs';
 import {bundleEngine,setSsrFrame} from './helpers/engine-bundle.mjs';
 import {sceneCues} from '../scripts/lib/scene-cues.mjs';
 import {ARABIC_SCENES} from './fixtures/arabic-scenes.mjs';
@@ -153,4 +153,5 @@ test('gather, focus, closing and evidence durations control the matching visible
   assert.ok(Math.abs(metric(at('paper-collage',evidence,frame+duration/2),'data-evidence-reveal')-.5)<.001);
  }
 });
-for(const style of styles)test(style+': supplied footage check props are readable and never rendered here',()=>{const p=JSON.parse(readFileSync('Projects/v4-style-check/'+style+'.props.json'));assert.equal(p.edit.style,style);assert.equal(p.edit.fontFamily,'Cairo');});
+// The supplied-footage check props live under the gitignored Projects/ tree; present only in a maintainer checkout.
+for(const style of styles)test(style+': supplied footage check props are readable and never rendered here',{skip:existsSync('Projects/v4-style-check/'+style+'.props.json')?false:'requires local Projects/v4-style-check fixtures'},()=>{const p=JSON.parse(readFileSync('Projects/v4-style-check/'+style+'.props.json'));assert.equal(p.edit.style,style);assert.equal(p.edit.fontFamily,'Cairo');});

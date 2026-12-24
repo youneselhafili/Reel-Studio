@@ -10,11 +10,14 @@ Younes Studio is a modified version of [Reel Studio](https://github.com/mohameda
 - `README.md` is new. `README.ar.md` is adapted from the original Arabic README.
 - All README images are new. The original images, showcase clips and promotional media are not included.
 - Tests that checked the original name, links and statistics text now check the new ones.
+- The five-styles and `*-designs` integration tests now skip cleanly when their gitignored maintainer fixtures (`Projects/v4-style-check`, `docs/superpowers/.../v4-pilots`) are absent, instead of failing on a clean clone. A maintainer checkout that has the fixtures still runs them in full. No assertions changed.
+- `/engine/build/` bundle output is git-ignored.
 
 Names that other code depends on are unchanged, such as the `@reel-studio` import alias, the `reel-studio` skill and the `REEL_STUDIO_STATS` variable.
 
 ## Changed files
 
+- `.gitignore`
 - `.agents/skills/reel-studio/SKILL.md`
 - `.agents/skills/social-captions/SKILL.md`
 - `.claude/skills/reel-studio/SKILL.md`
@@ -48,16 +51,24 @@ Names that other code depends on are unchanged, such as the `@reel-studio` impor
 - `scripts/settings-ui/index.html`
 - `scripts/tests/studio-stats.test.mjs`
 - `tests/breakdown-layers.test.mjs`
+- `tests/calligraphic-receipts-designs.test.mjs`
 - `tests/cartoon-docs.test.mjs`
 - `tests/creator-cta-keyword.test.mjs`
 - `tests/digits-preference.test.mjs`
 - `tests/editor-scene-templates.test.mjs`
 - `tests/grid-glide-docs.test.mjs`
+- `tests/kinetic-paper-designs.test.mjs`
 - `tests/library-gaps.test.mjs`
 - `tests/library-inventory.test.mjs`
+- `tests/liquid-glass-designs.test.mjs`
+- `tests/magazine-interview-designs.test.mjs`
+- `tests/paper-collage-designs.test.mjs`
 - `tests/release-notes.test.mjs`
 - `tests/style-docs.test.mjs`
 - `tests/update-compatibility.test.mjs`
+- `tests/v4-drawing-picture.test.mjs`
+- `tests/v4-five-styles-round1.test.mjs`
+- `tests/v4-five-styles-round2-styles.test.mjs`
 - `versions.lock.json`
 
 ## Added files

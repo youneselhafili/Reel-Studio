@@ -1,9 +1,12 @@
 import {assertStyleIdentity} from './helpers/style-identity.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, existsSync} from 'node:fs';
 import {bundleEngine, setSsrFrame} from './helpers/engine-bundle.mjs';
 import {ARABIC_SCENES} from './fixtures/arabic-scenes.mjs';
+
+// The v4-pilot reference source lives under the gitignored docs/superpowers tree; present only in a maintainer checkout.
+if (existsSync(new URL('../docs/superpowers/specs/assets/v4-pilots/kinetic-paper/design.tsx', import.meta.url))) {
 
 const families = ['intro','proof','process','checklist','comparison','statement','count','comment','follow','ticket-offer','comment-stack'];
 const names = ['Intro','Proof','Process','Checklist','Comparison','Statement','CountSplit','Comment','Follow','TicketOffer','CommentStack'];
@@ -233,3 +236,7 @@ const canon=(html,family)=>canonical(tree(html).children[0],family,true);
 test('pilot material identity and primary copy after round-one adaptations',()=>{
  for(const family of families)for(const frame of frames){setSsrFrame(frame);const scene=sampleScene(family);assertStyleIdentity(api.render(scene),api.pilot(family,api.SAMPLES[family]),scene.data,family);}
 });
+
+} else {
+  test('kinetic-paper pilot design parity (requires private docs/superpowers v4-pilot source)', {skip: true}, () => {});
+}

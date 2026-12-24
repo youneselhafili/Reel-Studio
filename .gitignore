@@ -16,6 +16,7 @@
 /engine/plates.json
 /engine/proxies.json
 /engine/out/
+/engine/build/
 /.claude/settings.local.json
 
 # Local credentials. Safe templates can be committed deliberately.

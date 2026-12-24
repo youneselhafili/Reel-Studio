@@ -4,6 +4,10 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {bundleEngine,setSsrFrame} from './helpers/engine-bundle.mjs';
 import {ARABIC_SCENES} from './fixtures/arabic-scenes.mjs';
+import {existsSync} from 'node:fs';
+
+// The v4-pilot reference source lives under the gitignored docs/superpowers tree; present only in a maintainer checkout.
+if (existsSync(new URL('../docs/superpowers/specs/assets/v4-pilots/magazine-interview/design.tsx', import.meta.url))) {
 
 const api=await bundleEngine(`
   import React from 'react';
@@ -224,3 +228,7 @@ test('magazine-flip preserves pilot geometry, late shadow fade and outgoing chil
 test('pilot inks and authored copy survive geometry and timing adaptations',()=>{
  for(const key of [...families,'intro-long','checklist-missing'])for(const frame of frames){setSsrFrame(frame);const scene=mapSample(key);assertStyleIdentity(api.render(scene),pilot.renderPilot(scene.family,scene.data),scene.data,scene.family);}
 });
+
+} else {
+  test('magazine-interview pilot design parity (requires private docs/superpowers v4-pilot source)', {skip: true}, () => {});
+}

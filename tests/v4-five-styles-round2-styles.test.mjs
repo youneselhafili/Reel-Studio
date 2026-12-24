@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, existsSync} from 'node:fs';
 import {bundleEngine, setSsrFrame} from './helpers/engine-bundle.mjs';
 import {getPreviewDefinition} from '../engine/src/library-preview/fixtures.ts';
 import {ARABIC_SCENES} from './fixtures/arabic-scenes.mjs';
@@ -22,7 +22,8 @@ const api = await bundleEngine(`
 `, {ssr:true,media:true});
 const fonts = [null,'Cairo','Tajawal'];
 const fixture = family => structuredClone(ARABIC_SCENES.find(s=>s.family===family) ?? getPreviewDefinition('scene:'+family).fixture.scene);
-const footage = (style,family) => JSON.parse(readFileSync('Projects/v4-style-check/'+style+'.props.json','utf8')).edit.scenes.find(s=>s.family===family);
+// Supplied-footage scenes come from the gitignored Projects/v4-style-check project; undefined (and filtered out below) on a clean clone.
+const footage = (style,family) => existsSync('Projects/v4-style-check/'+style+'.props.json') ? JSON.parse(readFileSync('Projects/v4-style-check/'+style+'.props.json','utf8')).edit.scenes.find(s=>s.family===family) : undefined;
 const render = (style,scene,frame,font='Cairo',head=null) => {setSsrFrame(frame); return tree(api.render(style,scene,font,head));};
 function tree(html) {
   const root={attrs:{},style:{},children:[]}, stack=[root];
@@ -48,7 +49,7 @@ const measured = (content,n) => api.measure(content,{fontFamily:n.style['font-fa
 const xOf = (n,width) => n.style.left!==undefined?px(n.style.left):width-px(n.style.right)-px(n.style.width);
 
 test('1: comparison cards retain every title/detail inside padded widths, with an entirely mirrored LTR picture',()=>{
-  for(const scene of [fixture('comparison'),footage('paper-collage','comparison')])for(const font of fonts)for(const frame of [54,90,119]) {
+  for(const scene of [fixture('comparison'),footage('paper-collage','comparison')].filter(Boolean))for(const font of fonts)for(const frame of [54,90,119]) {
     const root=render('paper-collage',scene,frame,font), copy=api.ownSceneCopy(scene.data);
     const picture=find(root,'data-comparison-picture',copy.dir);
     assert.ok(picture); assert.equal(picture.style.transform,copy.ar?undefined:'scaleX(-1)');
@@ -118,7 +119,7 @@ test('3: the light kinetic statement card prints dark kicker ink on lime at >=4.
 
 const rotate = ([x,y],angle,ox,oy) => {const a=angle*Math.PI/180;return [ox+(x-ox)*Math.cos(a)-(y-oy)*Math.sin(a),oy+(x-ox)*Math.sin(a)+(y-oy)*Math.cos(a)];};
 test('4: the ticket scales before the heading and clears it by >=24px throughout entrance and tear',()=>{
-  for(const scene of [fixture('ticket-offer'),footage('kinetic-paper','ticket-offer')])for(const font of fonts) {
+  for(const scene of [fixture('ticket-offer'),footage('kinetic-paper','ticket-offer')].filter(Boolean))for(const font of fonts) {
     for(let frame=scene.data.ticket.atFrame;frame<scene.durationInFrames;frame+=3) {
       const root=render('kinetic-paper',scene,frame,font),wrapper=find(root,'data-ticket-title-bottom'),ticket=find(root,'data-ticket-top');
       const scale=Number(wrapper.attrs['data-ticket-scale']),top=px(wrapper.style.top),bottom=Number(wrapper.attrs['data-ticket-title-bottom']);
@@ -146,7 +147,7 @@ test('4: the ticket scales before the heading and clears it by >=24px throughout
 });
 
 test('5: every complete STEP tag clears its number badge by >=8px in both directions',()=>{
-  for(const scene of [fixture('process'),footage('liquid-glass','process')])for(const font of fonts) {
+  for(const scene of [fixture('process'),footage('liquid-glass','process')].filter(Boolean))for(const font of fonts) {
     const root=render('liquid-glass',scene,100,font);
     for(let i=0;i<3;i++) {
       const badge=find(root,'data-process-badge',i),tag=find(root,'data-process-tag',i);
@@ -159,7 +160,7 @@ test('5: every complete STEP tag clears its number badge by >=8px in both direct
 });
 
 test('6: process/comparison heading ink is already drawn at scene frame 3 and keeps writing at frame 6',()=>{
-  for(const family of ['process','comparison'])for(const scene of [fixture(family),footage('calligraphic-receipts',family)])for(const font of fonts) {
+  for(const family of ['process','comparison'])for(const scene of [fixture(family),footage('calligraphic-receipts',family)].filter(Boolean))for(const font of fonts) {
     const samples=[0,3,6].map(frame=>{
       const root=render('calligraphic-receipts',scene,frame,font);
       const ink=nodes(root).filter(n=>n.attrs['data-event-progress']!==undefined&&n.children.some(c=>typeof c!=='string'&&c.style['font-size']));

@@ -1,8 +1,11 @@
 import {assertStyleIdentity} from './helpers/style-identity.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, existsSync} from 'node:fs';
 import {bundleEngine,setSsrFrame} from './helpers/engine-bundle.mjs';
+
+// The v4-pilot reference source lives under the gitignored docs/superpowers tree; present only in a maintainer checkout.
+if (existsSync(new URL('../docs/superpowers/specs/assets/v4-pilots/liquid-glass/design.tsx', import.meta.url))) {
 
 const pilotPath='docs/superpowers/specs/assets/v4-pilots/liquid-glass/';
 const original=readFileSync(pilotPath+'design.tsx','utf8').replaceAll('\r\n','\n');
@@ -247,3 +250,7 @@ for(const frame of [0,5,13])test(`lens-zoom: pilot progress ${frame}/13`,()=>{
  assert.match(html,/data-outgoing/);assert.match(html,/data-incoming/);assert.doesNotMatch(html,/NaN|Infinity/);
  if(frame===13){assert.equal(motion.rim,0);assert.equal(motion.zoomB,1);assert.ok(motion.R>=max);}
 });
+
+} else {
+  test('liquid-glass pilot design parity (requires private docs/superpowers v4-pilot source)', {skip: true}, () => {});
+}

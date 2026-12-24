@@ -3,6 +3,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {bundleEngine, setSsrFrame} from './helpers/engine-bundle.mjs';
+import {existsSync} from 'node:fs';
+
+// The v4-pilot reference source lives under the gitignored docs/superpowers tree; present only in a maintainer checkout.
+if (existsSync(new URL('../docs/superpowers/specs/assets/v4-pilots/calligraphic-receipts/entry.tsx', import.meta.url))) {
 
 const pilotPath = new URL('../docs/superpowers/specs/assets/v4-pilots/calligraphic-receipts/', import.meta.url);
 const [entry, kitSource, sceneSource] = await Promise.all(['entry.tsx', 'kit.tsx', 'scenes.tsx'].map(file => readFile(new URL(file, pilotPath), 'utf8')));
@@ -243,3 +247,7 @@ function canonical(html) {
 for(const key of [...families,'intro-long','checklist-missing'])test(key+': pilot ink identity and whole words after safety adaptations',()=>{
  for(const frame of frames){setSsrFrame(frame);const scene=parsed(key);assertStyleIdentity(api.render(scene),pilot.renderPilot(familyOf(key),samples[key]),scene.data,scene.family);}
 });
+
+} else {
+  test('calligraphic-receipts pilot design parity (requires private docs/superpowers v4-pilot source)', {skip: true}, () => {});
+}
