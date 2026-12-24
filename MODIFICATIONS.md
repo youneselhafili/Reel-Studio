@@ -10,6 +10,7 @@ Younes Studio is a modified version of [Reel Studio](https://github.com/mohameda
 - `README.md` is new. `README.ar.md` is adapted from the original Arabic README.
 - All README images are new. The original images, showcase clips and promotional media are not included.
 - Tests that checked the original name, links and statistics text now check the new ones.
+- Five style design tests and the three v4 style-check tests skip cleanly when the project's gitignored private pilot fixtures (`docs/superpowers`, `Projects/v4-style-check`) are absent, so a clean clone passes; their assertions are unchanged and run in full wherever the fixtures exist.
 
 Names that other code depends on are unchanged, such as the `@reel-studio` import alias, the `reel-studio` skill and the `REEL_STUDIO_STATS` variable.
 
@@ -48,16 +49,24 @@ Names that other code depends on are unchanged, such as the `@reel-studio` impor
 - `scripts/settings-ui/index.html`
 - `scripts/tests/studio-stats.test.mjs`
 - `tests/breakdown-layers.test.mjs`
+- `tests/calligraphic-receipts-designs.test.mjs`
 - `tests/cartoon-docs.test.mjs`
 - `tests/creator-cta-keyword.test.mjs`
 - `tests/digits-preference.test.mjs`
 - `tests/editor-scene-templates.test.mjs`
 - `tests/grid-glide-docs.test.mjs`
+- `tests/kinetic-paper-designs.test.mjs`
 - `tests/library-gaps.test.mjs`
 - `tests/library-inventory.test.mjs`
+- `tests/liquid-glass-designs.test.mjs`
+- `tests/magazine-interview-designs.test.mjs`
+- `tests/paper-collage-designs.test.mjs`
 - `tests/release-notes.test.mjs`
 - `tests/style-docs.test.mjs`
 - `tests/update-compatibility.test.mjs`
+- `tests/v4-drawing-picture.test.mjs`
+- `tests/v4-five-styles-round1.test.mjs`
+- `tests/v4-five-styles-round2-styles.test.mjs`
 - `versions.lock.json`
 
 ## Added files

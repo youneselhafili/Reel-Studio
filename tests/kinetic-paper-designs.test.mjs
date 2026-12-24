@@ -1,7 +1,7 @@
 import {assertStyleIdentity} from './helpers/style-identity.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, existsSync} from 'node:fs';
 import {bundleEngine, setSsrFrame} from './helpers/engine-bundle.mjs';
 import {ARABIC_SCENES} from './fixtures/arabic-scenes.mjs';
 
@@ -9,6 +9,10 @@ const families = ['intro','proof','process','checklist','comparison','statement'
 const names = ['Intro','Proof','Process','Checklist','Comparison','Statement','CountSplit','Comment','Follow','TicketOffer','CommentStack'];
 const frames = [0,12,50,100];
 const pilotPath = '../docs/superpowers/specs/assets/v4-pilots/kinetic-paper/';
+// The pilot parity oracle reads the gitignored private v4-pilots source; skip cleanly when it is absent, keep full coverage when a maintainer has it.
+if(!existsSync(new URL(pilotPath+'design.tsx',import.meta.url))){
+  test('kinetic-paper design parity (skipped: private v4-pilots fixtures absent)',{skip:'docs/superpowers/specs/assets/v4-pilots absent (gitignored private fixtures)'},()=>{});
+}else{
 let pilotSource = readFileSync(new URL(pilotPath+'design.tsx',import.meta.url),'utf8').replaceAll('\r\n','\n');
 pilotSource = pilotSource.replace("'@rs/core/type'","'./engine/src/core/type'");
 const standStart = pilotSource.indexOf('export const StandIn:');
@@ -233,3 +237,4 @@ const canon=(html,family)=>canonical(tree(html).children[0],family,true);
 test('pilot material identity and primary copy after round-one adaptations',()=>{
  for(const family of families)for(const frame of frames){setSsrFrame(frame);const scene=sampleScene(family);assertStyleIdentity(api.render(scene),api.pilot(family,api.SAMPLES[family]),scene.data,family);}
 });
+}

@@ -1,10 +1,14 @@
 import {assertStyleIdentity} from './helpers/style-identity.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, existsSync} from 'node:fs';
 import {bundleEngine,setSsrFrame} from './helpers/engine-bundle.mjs';
 
 const pilotPath='docs/superpowers/specs/assets/v4-pilots/liquid-glass/';
+// The pilot parity oracle reads the gitignored private v4-pilots source; skip cleanly when it is absent, keep full coverage when a maintainer has it.
+if(!existsSync(pilotPath+'design.tsx')){
+  test('liquid-glass design parity (skipped: private v4-pilots fixtures absent)',{skip:'docs/superpowers/specs/assets/v4-pilots absent (gitignored private fixtures)'},()=>{});
+}else{
 const original=readFileSync(pilotPath+'design.tsx','utf8').replaceAll('\r\n','\n');
 const entry=readFileSync(pilotPath+'entry.tsx','utf8');
 const samplesSource=entry.slice(entry.indexOf('const heading ='),entry.indexOf('const CAPTION ='));
@@ -247,3 +251,4 @@ for(const frame of [0,5,13])test(`lens-zoom: pilot progress ${frame}/13`,()=>{
  assert.match(html,/data-outgoing/);assert.match(html,/data-incoming/);assert.doesNotMatch(html,/NaN|Infinity/);
  if(frame===13){assert.equal(motion.rim,0);assert.equal(motion.zoomB,1);assert.ok(motion.R>=max);}
 });
+}

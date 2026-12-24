@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, existsSync} from 'node:fs';
 import {bundleEngine, setSsrFrame} from './helpers/engine-bundle.mjs';
 import {getPreviewDefinition} from '../engine/src/library-preview/fixtures.ts';
 import {ARABIC_SCENES} from './fixtures/arabic-scenes.mjs';
+// Skip only the checks that read the gitignored private Projects/v4-style-check props; fixture()-only checks still run.
+const v4CheckSkip = existsSync('Projects/v4-style-check/kinetic-paper.props.json') ? false : 'Projects/v4-style-check/*.props.json absent (gitignored private fixtures)';
 
 // Markup/geometry checks only. Browser typography and still review belong to Claude.
 const api = await bundleEngine(`
@@ -47,7 +49,7 @@ const px = v => parseFloat(v)||0;
 const measured = (content,n) => api.measure(content,{fontFamily:n.style['font-family'],fontSize:px(n.style['font-size']),fontWeight:px(n.style['font-weight']),letterSpacing:px(n.style['letter-spacing'])}).width;
 const xOf = (n,width) => n.style.left!==undefined?px(n.style.left):width-px(n.style.right)-px(n.style.width);
 
-test('1: comparison cards retain every title/detail inside padded widths, with an entirely mirrored LTR picture',()=>{
+test('1: comparison cards retain every title/detail inside padded widths, with an entirely mirrored LTR picture',{skip:v4CheckSkip},()=>{
   for(const scene of [fixture('comparison'),footage('paper-collage','comparison')])for(const font of fonts)for(const frame of [54,90,119]) {
     const root=render('paper-collage',scene,frame,font), copy=api.ownSceneCopy(scene.data);
     const picture=find(root,'data-comparison-picture',copy.dir);
@@ -117,7 +119,7 @@ test('3: the light kinetic statement card prints dark kicker ink on lime at >=4.
 });
 
 const rotate = ([x,y],angle,ox,oy) => {const a=angle*Math.PI/180;return [ox+(x-ox)*Math.cos(a)-(y-oy)*Math.sin(a),oy+(x-ox)*Math.sin(a)+(y-oy)*Math.cos(a)];};
-test('4: the ticket scales before the heading and clears it by >=24px throughout entrance and tear',()=>{
+test('4: the ticket scales before the heading and clears it by >=24px throughout entrance and tear',{skip:v4CheckSkip},()=>{
   for(const scene of [fixture('ticket-offer'),footage('kinetic-paper','ticket-offer')])for(const font of fonts) {
     for(let frame=scene.data.ticket.atFrame;frame<scene.durationInFrames;frame+=3) {
       const root=render('kinetic-paper',scene,frame,font),wrapper=find(root,'data-ticket-title-bottom'),ticket=find(root,'data-ticket-top');
@@ -145,7 +147,7 @@ test('4: the ticket scales before the heading and clears it by >=24px throughout
   }
 });
 
-test('5: every complete STEP tag clears its number badge by >=8px in both directions',()=>{
+test('5: every complete STEP tag clears its number badge by >=8px in both directions',{skip:v4CheckSkip},()=>{
   for(const scene of [fixture('process'),footage('liquid-glass','process')])for(const font of fonts) {
     const root=render('liquid-glass',scene,100,font);
     for(let i=0;i<3;i++) {
@@ -158,7 +160,7 @@ test('5: every complete STEP tag clears its number badge by >=8px in both direct
   }
 });
 
-test('6: process/comparison heading ink is already drawn at scene frame 3 and keeps writing at frame 6',()=>{
+test('6: process/comparison heading ink is already drawn at scene frame 3 and keeps writing at frame 6',{skip:v4CheckSkip},()=>{
   for(const family of ['process','comparison'])for(const scene of [fixture(family),footage('calligraphic-receipts',family)])for(const font of fonts) {
     const samples=[0,3,6].map(frame=>{
       const root=render('calligraphic-receipts',scene,frame,font);

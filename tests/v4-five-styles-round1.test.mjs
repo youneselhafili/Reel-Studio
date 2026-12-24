@@ -1,11 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, existsSync} from 'node:fs';
 import {bundleEngine,setSsrFrame} from './helpers/engine-bundle.mjs';
 import {sceneCues} from '../scripts/lib/scene-cues.mjs';
 import {ARABIC_SCENES} from './fixtures/arabic-scenes.mjs';
 import {getPreviewDefinition} from '../engine/src/library-preview/fixtures.ts';
 const styles=['kinetic-paper','magazine-interview','liquid-glass','calligraphic-receipts','paper-collage'];
+// Skip only the checks that read the gitignored private Projects/v4-style-check props; everything else still runs.
+const v4CheckSkip=existsSync('Projects/v4-style-check/kinetic-paper.props.json')?false:'Projects/v4-style-check/*.props.json absent (gitignored private fixtures)';
 const api=await bundleEngine(`
  import React from 'react';import {renderToStaticMarkup} from 'react-dom/server';
  import {FAMILY_DESIGNS} from './engine/src/styles/family-designs';
@@ -153,4 +155,4 @@ test('gather, focus, closing and evidence durations control the matching visible
   assert.ok(Math.abs(metric(at('paper-collage',evidence,frame+duration/2),'data-evidence-reveal')-.5)<.001);
  }
 });
-for(const style of styles)test(style+': supplied footage check props are readable and never rendered here',()=>{const p=JSON.parse(readFileSync('Projects/v4-style-check/'+style+'.props.json'));assert.equal(p.edit.style,style);assert.equal(p.edit.fontFamily,'Cairo');});
+for(const style of styles)test(style+': supplied footage check props are readable and never rendered here',{skip:v4CheckSkip},()=>{const p=JSON.parse(readFileSync('Projects/v4-style-check/'+style+'.props.json'));assert.equal(p.edit.style,style);assert.equal(p.edit.fontFamily,'Cairo');});
