@@ -10,7 +10,7 @@ Younes Studio is a modified version of [Reel Studio](https://github.com/mohameda
 - `README.md` is new. `README.ar.md` is adapted from the original Arabic README.
 - All README images are new. The original images, showcase clips and promotional media are not included.
 - Tests that checked the original name, links and statistics text now check the new ones.
-- The five-styles and `*-designs` integration tests now skip cleanly when their gitignored maintainer fixtures (`Projects/v4-style-check`, `docs/superpowers/.../v4-pilots`) are absent, instead of failing on a clean clone. A maintainer checkout that has the fixtures still runs them in full. No assertions changed.
+- Five style design tests and the three v4 style-check tests skip cleanly when the project's gitignored private pilot fixtures (`docs/superpowers`, `Projects/v4-style-check`) are absent, so a clean clone passes; their assertions are unchanged and run in full wherever the fixtures exist.
 - `/engine/build/` bundle output is git-ignored.
 
 Names that other code depends on are unchanged, such as the `@reel-studio` import alias, the `reel-studio` skill and the `REEL_STUDIO_STATS` variable.

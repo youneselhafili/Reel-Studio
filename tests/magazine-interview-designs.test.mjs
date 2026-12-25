@@ -6,9 +6,6 @@ import {bundleEngine,setSsrFrame} from './helpers/engine-bundle.mjs';
 import {ARABIC_SCENES} from './fixtures/arabic-scenes.mjs';
 import {existsSync} from 'node:fs';
 
-// The v4-pilot reference source lives under the gitignored docs/superpowers tree; present only in a maintainer checkout.
-if (existsSync(new URL('../docs/superpowers/specs/assets/v4-pilots/magazine-interview/design.tsx', import.meta.url))) {
-
 const api=await bundleEngine(`
   import React from 'react';
   import {renderToStaticMarkup} from 'react-dom/server';
@@ -35,6 +32,10 @@ const api=await bundleEngine(`
   export const transition=(outgoingHeight)=>renderToStaticMarkup(<MagazineFlip atFrame={27} durationInFrames={14} fps={30} outgoingHeight={outgoingHeight}><article>Outgoing page</article></MagazineFlip>);
 `,{ssr:true,media:true});
 
+// The pilot parity oracle reads the gitignored private v4-pilots source; skip cleanly when it is absent, keep full coverage when a maintainer has it.
+if(!existsSync(new URL('../docs/superpowers/specs/assets/v4-pilots/magazine-interview/design.tsx',import.meta.url))){
+  test('magazine-interview design parity (skipped: private v4-pilots fixtures absent)',{skip:'docs/superpowers/specs/assets/v4-pilots absent (gitignored private fixtures)'},()=>{});
+}else{
 let pilotSource=(await readFile(new URL('../docs/superpowers/specs/assets/v4-pilots/magazine-interview/design.tsx',import.meta.url),'utf8')).replaceAll('\r\n','\n');
 const entry=await readFile(new URL('../docs/superpowers/specs/assets/v4-pilots/magazine-interview/entry.tsx',import.meta.url),'utf8');
 const samplesSource=entry.slice(entry.indexOf('const heading'),entry.indexOf('const CAPTION'));
@@ -228,7 +229,4 @@ test('magazine-flip preserves pilot geometry, late shadow fade and outgoing chil
 test('pilot inks and authored copy survive geometry and timing adaptations',()=>{
  for(const key of [...families,'intro-long','checklist-missing'])for(const frame of frames){setSsrFrame(frame);const scene=mapSample(key);assertStyleIdentity(api.render(scene),pilot.renderPilot(scene.family,scene.data),scene.data,scene.family);}
 });
-
-} else {
-  test('magazine-interview pilot design parity (requires private docs/superpowers v4-pilot source)', {skip: true}, () => {});
 }
